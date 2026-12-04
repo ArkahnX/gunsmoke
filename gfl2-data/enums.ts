@@ -10,12 +10,12 @@ export enum IdKey {
 	Seasons = "g",
 	Attachments = "h",
 	Summons = "m",
+	Maps = "p",
 	RemoldingStats = "r",
 	Skills = "s",
 	HocUnits = "u",
 	Weapons = "w",
 	ApexComponents = "x",
-	BaseComponents = "y",
 }
 
 export const IdKeyMap = {
@@ -33,7 +33,7 @@ export const IdKeyMap = {
 	"g": "seasons",
 	"u": "hocUnits",
 	"x": "apexComponents",
-	"y": "baseComponents",
+	"p": "maps",
 } as const;
 
 export type IdMap = Record<(typeof IdKeyMap)[keyof typeof IdKeyMap], number[]>;
@@ -401,6 +401,44 @@ export const HocTagLabels = [
 	"Buff",
 	"Sustained Damage",
 ] as const;
+
+/** PropertyData stats granted by weapon attachments, Apex Components, common/affinity keys and permanent food */
+export enum Stat {
+	Attack = "attack",
+	Health = "health",
+	CritRate = "critRate",
+	CritDamage = "critDamage",
+	Defense = "defense",
+	AttackBoost = "attackBoost",
+	HealthBoost = "healthBoost",
+	DefenseBoost = "defenseBoost",
+	BurnBoost = "burnBoost",
+	ElectricBoost = "electricBoost",
+	FreezeBoost = "freezeBoost",
+	CorrosionBoost = "corrosionBoost",
+	PhysicalBoost = "physicalBoost",
+	HydroBoost = "hydroBoost",
+	AllElementBoost = "allElementBoost",
+}
+
+/** Each `Stat`'s display label, from the game (LanguagePropertyData) */
+export const StatLabels: Record<Stat, string> = {
+	[Stat.Attack]: "Attack",
+	[Stat.Health]: "Health",
+	[Stat.CritRate]: "Crit Rate",
+	[Stat.CritDamage]: "Critical Damage",
+	[Stat.Defense]: "Defense",
+	[Stat.AttackBoost]: "Attack Boost",
+	[Stat.HealthBoost]: "Health Boost",
+	[Stat.DefenseBoost]: "Defense Boost",
+	[Stat.BurnBoost]: "Burn Boost",
+	[Stat.ElectricBoost]: "Electric Boost",
+	[Stat.FreezeBoost]: "Freeze Boost",
+	[Stat.CorrosionBoost]: "Corrosion Boost",
+	[Stat.PhysicalBoost]: "Physical Boost",
+	[Stat.HydroBoost]: "Hydro Boost",
+	[Stat.AllElementBoost]: "All-Element Boost",
+};
 
 /** Expands a description's `<cN>…</c>` tags back to `<span style="color: …">…</span>` */
 export function expandRichText(text: string): string {
