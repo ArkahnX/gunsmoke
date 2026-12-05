@@ -100,12 +100,24 @@ export interface MapGrid {
 export const enum TileType {
 	Empty = 0,
 	Spawn = 1,
+	/** Retired horizontal wall code, replaced in normalizeBoundaries */
 	HBoundary = 2,
+	/** Retired vertical wall code, replaced in normalizeBoundaries */
 	VBoundary = 4,
 	HalfCover = 8,
 	FullCover = 16,
 	BossCover = 32,
 	BossOrigin = 64,
+	/** Cannot be stood on or passed over */
+	Impassable = 128,
+	/** A wall on this cell's bottom edge */
+	BoundaryBelow = 256,
+	/** A wall on this cell's right edge */
+	BoundaryRight = 512,
+	/** A non-boss enemy */
+	EnemyFixture = 1024,
+	/** A player allied entity */
+	AllyFixture = 2048,
 }
 
 export interface MapCell {
@@ -117,7 +129,19 @@ export interface MapCell {
 	bndV: boolean;
 }
 
-export type EditorTool = "spawn" | "hbnd_h" | "hbnd_v" | "hcov" | "fcov" | "boss" | "priority" | "erase" | "zoom";
+export type EditorTool =
+	| "spawn"
+	| "hbnd_h"
+	| "hbnd_v"
+	| "hcov"
+	| "fcov"
+	| "impass"
+	| "enemy_fix"
+	| "ally_fix"
+	| "boss"
+	| "priority"
+	| "erase"
+	| "zoom";
 export type BoundaryDir = "h" | "v";
 
 export interface MapTile {

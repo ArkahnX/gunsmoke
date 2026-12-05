@@ -11,12 +11,7 @@ export function pathfindingGrid() {
 		const rows = [];
 		for (let col = 0; col < mapGrid.width; col++) {
 			const tile = mapGrid.tiles[gridKey(col, row)];
-			if (
-				isTileType(tile, TileType.BossCover) ||
-				isTileType(tile, TileType.BossOrigin) ||
-				isTileType(tile, TileType.FullCover) ||
-				isTileType(tile, TileType.HalfCover)
-			) {
+			if (isBlockedTile(tile)) {
 				rows.push(1);
 			} else {
 				rows.push(0);
@@ -43,7 +38,8 @@ export function inMapBounds(c: number, r: number): boolean {
 	return c >= 0 && c < mapGrid.width && r >= 0 && r < mapGrid.height;
 }
 export function isTileType(tile: TileType, type: TileType): boolean {
-	return ((tile & type) as TileType) === type;
+	const masked: TileType = tile & type;
+	return masked === type;
 }
 export function getCell(column: number, row: number): TileType {
 	if (!inMapBounds(column, row)) {
@@ -67,12 +63,34 @@ export function getBoss() {
 export function hasCover(c: number, r: number): boolean {
 	if (!inMapBounds(c, r)) return false;
 	const cell = mapGrid.tiles[gridKey(c, r)];
-	return (
-		isTileType(cell, TileType.FullCover) ||
-		isTileType(cell, TileType.HalfCover) ||
-		isTileType(cell, TileType.BossCover) ||
-		isTileType(cell, TileType.BossOrigin)
-	);
+	return isBlockedTile(cell);
+}
+
+/**
+ * Replaces old vertical and horizontal boundaries with new right and bottom boundaries
+ */
+export function normalizeBoundaries(width: number, height: number, tiles: readonly TileType[]): TileType[] {
+	const out = [...tiles];
+	const convert = (old: TileType, edge: TileType, lines: number, length: number, at: (line: number, step: number) => number) => {
+		for (let line = 0; line < lines; line++) {
+			let step = 0;
+			while (step < length) {
+				if (!isTileType(tiles[at(line, step)], old)) {
+					step++;
+					continue;
+				}
+				let end = step;
+				while (end + 1 < length && isTileType(tiles[at(line, end + 1)], old)) end++;
+				const run = end - step + 1;
+				const stride = run % 2 === 0 ? 2 : 1;
+				for (let i = step; i < end; i += stride) out[at(line, i)] |= edge;
+				step = end + 1;
+			}
+		}
+	};
+	convert(TileType.HBoundary, TileType.BoundaryBelow, width, height, (col, row) => row * width + col);
+	convert(TileType.VBoundary, TileType.BoundaryRight, height, width, (row, col) => row * width + col);
+	return out.map((tile): TileType => tile & ~(TileType.HBoundary | TileType.VBoundary));
 }
 
 export function setMap(name: string, id: string, width: number, height: number, tiles: TileType[], priority: number[]) {
@@ -96,7 +114,8 @@ export function fillGrid(map: MapGrid) {
 
 export function setCell(x: number, y: number, value: TileType, merge?: boolean) {
 	const index = gridKey(x, y);
-	mapGrid.tiles[index] = merge ? mapGrid.tiles[index] | value : value;
+	if (merge) mapGrid.tiles[index] |= value;
+	else mapGrid.tiles[index] = value;
 	// a tile that stops being a spawn loses its priority, and the spawns after it move up
 	if (!isTileType(mapGrid.tiles[index], TileType.Spawn)) setPriority(index, null);
 }
@@ -156,6 +175,21 @@ export function unsetBoss() {
 	}
 }
 
+export function isBlockedTile(tile: TileType): boolean {
+	if (
+		isTileType(tile, TileType.BossCover) ||
+		isTileType(tile, TileType.BossOrigin) ||
+		isTileType(tile, TileType.FullCover) ||
+		isTileType(tile, TileType.HalfCover) ||
+		isTileType(tile, TileType.Impassable) ||
+		isTileType(tile, TileType.EnemyFixture) ||
+		isTileType(tile, TileType.AllyFixture)
+	) {
+		return true;
+	}
+	return false;
+}
+
 function _debugCell(tile: TileType) {
 	const results = [
 		isTileType(tile, TileType.Empty) ? "Empty" : "",
@@ -166,6 +200,11 @@ function _debugCell(tile: TileType) {
 		isTileType(tile, TileType.Spawn) ? "Spawn" : "",
 		isTileType(tile, TileType.BossCover) ? "BossCover" : "",
 		isTileType(tile, TileType.BossOrigin) ? "BossOrigin" : "",
+		isTileType(tile, TileType.Impassable) ? "Impassable" : "",
+		isTileType(tile, TileType.BoundaryBelow) ? "BoundaryBelow" : "",
+		isTileType(tile, TileType.BoundaryRight) ? "BoundaryRight" : "",
+		isTileType(tile, TileType.EnemyFixture) ? "EnemyFixture" : "",
+		isTileType(tile, TileType.AllyFixture) ? "AllyFixture" : "",
 	];
 	return results.filter((result) => result.length).join(", ");
 }

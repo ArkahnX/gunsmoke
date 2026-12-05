@@ -121,14 +121,12 @@ export class Grid {
 	 * Reset the grid
 	 */
 	public resetGrid(): void {
-		// eslint-disable-next-line @typescript-eslint/prefer-for-of
-		for (let y = 0; y < this.gridNodes.length; y++) {
-			// eslint-disable-next-line @typescript-eslint/prefer-for-of
-			for (let x = 0; x < this.gridNodes[y].length; x++) {
-				this.gridNodes[y][x].setIsOnClosedList(false);
-				this.gridNodes[y][x].setIsOnOpenList(false);
-				this.gridNodes[y][x].setParent(undefined);
-				this.gridNodes[y][x].setFGHValuesToZero();
+		for (const row of this.gridNodes) {
+			for (const node of row) {
+				node.setIsOnClosedList(false);
+				node.setIsOnOpenList(false);
+				node.setParent(undefined);
+				node.setFGHValuesToZero();
 			}
 		}
 	}

@@ -179,16 +179,21 @@ function applyTool(c: number, r: number, active: EditorTool) {
 		setCell(c, r, TileType.HalfCover);
 	} else if (active === "fcov") {
 		setCell(c, r, TileType.FullCover);
+	} else if (active === "impass") {
+		setCell(c, r, TileType.Impassable);
 	} else if (active === "spawn") {
 		if (!hasCover(c, r)) setCell(c, r, TileType.Spawn, true);
 	} else if (active === "hbnd_h") {
+		// a wall under the clicked cell, stored on that cell only
 		if (!inMapBounds(c, r + 1) || hasCover(c, r) || hasCover(c, r + 1)) return;
-		setCell(c, r, TileType.HBoundary, true);
-		setCell(c, r + 1, TileType.HBoundary, true);
+		setCell(c, r, TileType.BoundaryBelow, true);
 	} else if (active === "hbnd_v") {
+		// a wall right of the clicked cell, stored on that cell only
 		if (!inMapBounds(c + 1, r) || hasCover(c, r) || hasCover(c + 1, r)) return;
-		setCell(c, r, TileType.VBoundary, true);
-		setCell(c + 1, r, TileType.VBoundary, true);
+		setCell(c, r, TileType.BoundaryRight, true);
+	} else if (active === "enemy_fix" || active === "ally_fix") {
+		if (hasCover(c, r) || isTileType(getCell(c, r), TileType.Spawn)) return;
+		setCell(c, r, active === "ally_fix" ? TileType.AllyFixture : TileType.EnemyFixture);
 	} else if (active === "priority") {
 		// a numbered spawn loses its number (the rest move up); an unnumbered one goes last
 		const index = gridKey(c, r);
@@ -200,6 +205,9 @@ function applyTool(c: number, r: number, active: EditorTool) {
 			unsetBoss();
 		} else {
 			setCell(c, r, TileType.Empty);
+			// walls are stored on the cell above or to the left, so erasing either cell next to a wall removes it
+			if (inMapBounds(c, r - 1)) mapGrid.tiles[gridKey(c, r - 1)] &= ~TileType.BoundaryBelow;
+			if (inMapBounds(c - 1, r)) mapGrid.tiles[gridKey(c - 1, r)] &= ~TileType.BoundaryRight;
 		}
 	}
 	if (snapshot() !== before) dirty = true;
@@ -213,6 +221,9 @@ const TOOL_BUTTONS: { tool: EditorTool; label: string; color: string; border: st
 	{ tool: "hbnd_v", label: "V-Boundary", color: "#2a1a10", border: "#6a3a20" },
 	{ tool: "hcov", label: "Half cover", color: "#1e3018", border: "#3a5830" },
 	{ tool: "fcov", label: "Full cover", color: "#2a1c0c", border: "#6a4020" },
+	{ tool: "impass", label: "Impassable", color: "#0a0a0c", border: "#552a2a" },
+	{ tool: "enemy_fix", label: "Enemy unit", color: "#401010", border: "#a03a3a" },
+	{ tool: "ally_fix", label: "Ally unit", color: "#104040", border: "#3aa0a0" },
 	{ tool: "boss", label: "Boss (3×3)", color: "#300a0a", border: "#882020" },
 	{ tool: "erase", label: "Erase", color: "#1a1a1a", border: "#777" },
 	{ tool: "zoom", label: "Pan / Zoom", color: "#3a4246", border: "#C9C8CE" },
@@ -371,7 +382,6 @@ export default function EditorView() {
 }
 
 function EditorCanvas() {
-	// eslint-disable-next-line no-unassigned-vars -- assigned by the ref
 	let el!: HTMLCanvasElement;
 	onMount(() => {
 		canvasEl = el;
@@ -396,7 +406,9 @@ function EditorCanvas() {
 	return (
 		<div class="relative min-w-0 flex-1 overflow-hidden rounded-sm">
 			<canvas
-				ref={el}
+				ref={(canvas) => {
+					el = canvas;
+				}}
 				class={`absolute inset-0 block h-full w-full touch-none ${tool() === "zoom" ? "cursor-grab" : "cursor-crosshair"}`}
 				onPointerDown={handlePointerDown}
 				onPointerMove={handlePointerMove}

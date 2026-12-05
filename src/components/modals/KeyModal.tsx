@@ -142,7 +142,6 @@ export default function KeyModal() {
 	});
 	const [query, setQuery] = createSignal("");
 	// Allow search filter to accept input without being focused
-	// eslint-disable-next-line no-unassigned-vars
 	let filterInputRef: HTMLInputElement | undefined;
 	onMount(() => {
 		const onKeyDown = (e: KeyboardEvent) => {
@@ -166,7 +165,7 @@ export default function KeyModal() {
 			return slotSortedKeys().includes(keyId);
 		};
 		const fuse = new Fuse(visibleKeys(), {
-			keys: ["dollName", "name"],
+			keys: [{ name: "dollName", getFn: (key) => (key.dollId ? getDollById(key.dollId).name : "") }, "name"],
 			includeScore: true,
 		});
 		const results = fuse.search(query());
@@ -448,8 +447,7 @@ export default function KeyModal() {
 						<div
 							innerHTML={keyDescription()}
 							onClick={(e) => {
-								// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
-								const target = (e.target as HTMLElement).closest("[data-effect-id]") as HTMLElement | null;
+								const target = (e.target as HTMLElement).closest<HTMLElement>("[data-effect-id]");
 								if (!target) return;
 								const rect = target.getBoundingClientRect();
 								const popupWidth = 360;
@@ -468,7 +466,9 @@ export default function KeyModal() {
 					<div class="flex p-2">
 						<div class="flex grow justify-center p-2">
 							<input
-								ref={filterInputRef}
+								ref={(el) => {
+									filterInputRef = el;
+								}}
 								class="input"
 								type="text"
 								value={query()}

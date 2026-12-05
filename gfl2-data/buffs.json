@@ -6254,6 +6254,23 @@
 			"maxStacks": 3,
 			"icon": "images/buffs/Buff_EnemyHurtUp.webp"
 		},
+		"bhy": {
+			"id": "bhy",
+			"name": "Linked Fortress",
+			"description": "Gains Stability Protection, which causes stability damage taken to be reduced by <c2>30 points</c>. Considered a buff, cannot be cleansed.",
+			"duration": -1,
+			"kind": 2,
+			"icon": "images/buffs/Buff_WillAdd.webp"
+		},
+		"bhr": {
+			"id": "bhr",
+			"name": "Recharge",
+			"description": "Defense is increased by <c2>50%</c>. Can be stacked, considered a buff, cannot be cleansed.",
+			"duration": 2,
+			"kind": 2,
+			"maxStacks": 99,
+			"icon": "images/buffs/Buff_DefUp.webp"
+		},
 		"bhh": {
 			"id": "bhh",
 			"name": "Battle Thirst",
@@ -6404,14 +6421,6 @@
 			"maxStacks": 99,
 			"icon": "images/buffs/Buff_AtkUpNeutral.webp"
 		},
-		"bhy": {
-			"id": "bhy",
-			"name": "Linked Fortress",
-			"description": "Gains Stability Protection, which causes stability damage taken to be reduced by <c2>30 points</c>. Considered a buff, cannot be cleansed.",
-			"duration": -1,
-			"kind": 2,
-			"icon": "images/buffs/Buff_WillAdd.webp"
-		},
 		"bhz": {
 			"id": "bhz",
 			"name": "Linked Disruption",
@@ -6446,15 +6455,6 @@
 			"kind": 2,
 			"maxStacks": 99,
 			"icon": "images/buffs/Buff_CriDamUp.webp"
-		},
-		"bhr": {
-			"id": "bhr",
-			"name": "Recharge",
-			"description": "Defense is increased by <c2>50%</c>. Can be stacked, considered a buff, cannot be cleansed.",
-			"duration": 2,
-			"kind": 2,
-			"maxStacks": 99,
-			"icon": "images/buffs/Buff_DefUp.webp"
 		},
 		"bhs": {
 			"id": "bhs",
@@ -6523,6 +6523,14 @@
 			"duration": 1,
 			"kind": 1,
 			"icon": "images/buffs/Buff_DefLow.webp"
+		},
+		"bs0": {
+			"id": "bs0",
+			"name": "Detection Response",
+			"description": "Damage taken is increased by <c2>15%</c>. When attacking, ignores <c2>20%</c> of the target's defense. Considered a neutral status effect, cannot be cleansed.",
+			"duration": -1,
+			"kind": 1,
+			"icon": "images/buffs/Buff_AtkUpNeutral.webp"
 		},
 		"bgu": {
 			"id": "bgu",
@@ -6643,6 +6651,14 @@
 			"maxStacks": 99,
 			"icon": "images/buffs/Buff_DefUp.webp"
 		},
+		"brz": {
+			"id": "brz",
+			"name": "Disruption Response",
+			"description": "Damage taken is increased by <c2>15%</c>, AoE damage dealt is increased by <c2>15%</c>, and critical damage is increased by <c2>15%</c>. Considered a neutral status effect, cannot be cleansed.",
+			"duration": -1,
+			"kind": 1,
+			"icon": "images/buffs/Buff_AtkUpNeutral.webp"
+		},
 		"bgx": {
 			"id": "bgx",
 			"name": "Digestive Saliva",
@@ -6707,6 +6723,15 @@
 			"kind": 3,
 			"maxStacks": 3,
 			"icon": "images/buffs/Buff_DefLow.webp"
+		},
+		"bi2": {
+			"id": "bi2",
+			"name": "Mayday!",
+			"description": "When possessed, all ally units gain buffs.",
+			"duration": -1,
+			"kind": 1,
+			"maxStacks": 30,
+			"icon": "images/buffs/Buff_Signal.webp"
 		},
 		"bml": {
 			"id": "bml",
@@ -6791,15 +6816,6 @@
 			"id": "bi1",
 			"name": "Enhanced Morass",
 			"description": "Deals fixed damage equal to <c2>50%</c> of the inflictor's attack to enemy units which end their action in this area. Considered a Corrosion tile."
-		},
-		"bi2": {
-			"id": "bi2",
-			"name": "Mayday!",
-			"description": "When possessed, all ally units gain buffs.",
-			"duration": -1,
-			"kind": 1,
-			"maxStacks": 30,
-			"icon": "images/buffs/Buff_Signal.webp"
 		},
 		"bi3": {
 			"id": "bi3",

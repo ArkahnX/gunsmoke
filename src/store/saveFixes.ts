@@ -412,9 +412,8 @@ function replaceId(location: SaveLocation, from: SkillId | SummonId, to: SkillId
 			case LocationKey.ActionList: {
 				const actions = tab.actions[from] as (typeof tab.actions)[string] | undefined;
 				if (!actions?.length) return false;
-				tab.actions[to] = [...(tab.actions[to] ?? []), ...actions];
-				// eslint-disable-next-line @typescript-eslint/no-dynamic-delete
-				delete tab.actions[from];
+				const { [from]: _removed, ...rest } = tab.actions;
+				tab.actions = { ...rest, [to]: [...(rest[to] ?? []), ...actions] };
 				return true;
 			}
 			default:

@@ -94,7 +94,8 @@ const prefetchedImages: HTMLImageElement[] = [];
  * Runs once the browser is idle, in the order the modals are most likely to need them.
  */
 export function prefetchModalImages() {
-	const idle = window.requestIdleCallback ?? ((callback: () => void) => setTimeout(callback, 0));
+	const idle = (callback: () => void) =>
+		"requestIdleCallback" in window ? window.requestIdleCallback(callback) : setTimeout(callback, 0);
 	idle(() => {
 		const dolls = Object.values(combinedDolls.data);
 		const srcs = new Set<string>([

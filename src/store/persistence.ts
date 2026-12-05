@@ -9,19 +9,10 @@ import {
 	FAILED_STATE_BACKUP_KEY,
 	V9_STORAGE_KEY,
 } from "../types/constants";
-import {
-	defaultState,
-	localState,
-	makeDefaultTabData,
-	nextSummonInstanceId,
-	notations,
-	setLocalState,
-	setState,
-	state,
-} from "./appState";
+import { defaultState, localState, makeDefaultTabData, nextSummonInstanceId, notations, setLocalState, setState, state } from "./appState";
 import { pushImportError, setStateFromURL, stateFromURL } from "./uiState";
 import { setupTempSelectedDolls } from "./dollSelection";
-import { checkMap, isBuiltInMap, loadMap, toPlainMap } from "../canvas/editorMap";
+import { checkMap, isBuiltInMap, loadMap, migrateSaveMap, toPlainMap } from "../canvas/editorMap";
 import { getSelectedDoll, sortBuffs, summonBaseIdOf } from "./gameData";
 import { preloadCanvasImages } from "./images";
 import { DollId, SummonId } from "../../gfl2-data/types";
@@ -284,7 +275,7 @@ export async function importState(processFn: (data: string) => Promise<unknown>,
 		scope.add("version", (raw as { version?: unknown }).version);
 		log.info("State before migration", raw);
 		stage = "migrating save";
-		const next = buildState(upgradeSave(raw));
+		const next = buildState(migrateSaveMap(upgradeSave(raw)));
 		log.info("State after migration", structuredClone(next));
 		stage = "applying save";
 		await applyState(next); // the store is only touched once the data is valid

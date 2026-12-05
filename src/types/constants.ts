@@ -37,7 +37,7 @@ export const KEY_SLOTS = [
  * expansion keys belong to one doll). Read through `maxKeyHolders` (store/keys.ts).
  */
 export const EXTRA_KEY_COPIES: Partial<Record<KeyType, number>> = {
-	[KeyType.CommonKey]: 0,
+	[KeyType.CommonKey]: 3,
 	[KeyType.AffinityKey]: 0,
 };
 /** Most dolls a team can have */

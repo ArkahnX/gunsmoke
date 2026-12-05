@@ -101,10 +101,7 @@ export class AStarFinder {
 			const neighbors = this.grid.getSurroundingNodes(currentNode.position, this.diagonalAllowed);
 
 			// Loop through all the neighbors
-			// eslint-disable-next-line @typescript-eslint/no-for-in-array
-			for (const i in neighbors) {
-				const neightbor = neighbors[i];
-
+			for (const neightbor of neighbors) {
 				// Continue if node on closed list
 				if (neightbor.getIsOnClosedList()) {
 					continue;

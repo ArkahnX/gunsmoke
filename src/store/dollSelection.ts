@@ -283,13 +283,10 @@ export function applySelectedDolls(timeline: SaveV9, newDolls: SaveV9SelectedDol
 	timeline.selectedDolls.push(...newDolls);
 	for (let tabIndex = 0; tabIndex < 8; tabIndex++) {
 		const tab = timeline.tabData[tabIndex];
+		const isRemoved = ([id]: [string, unknown]) => removed.some((dollId) => dollId === id);
+		tab.dollPositions = Object.fromEntries(Object.entries(tab.dollPositions).filter((entry) => !isRemoved(entry)));
+		tab.actions = Object.fromEntries(Object.entries(tab.actions).filter((entry) => !isRemoved(entry)));
 		for (const dollId of removed) {
-			if (dollId in tab.dollPositions && hasPrefix(dollId, IdKey.Dolls)) {
-				// eslint-disable-next-line @typescript-eslint/no-dynamic-delete
-				delete tab.dollPositions[dollId];
-			}
-			// eslint-disable-next-line @typescript-eslint/no-dynamic-delete
-			delete tab.actions[dollId];
 			const orderIndex = tab.actionOrder.indexOf(dollId);
 			if (orderIndex !== -1) tab.actionOrder.splice(orderIndex, 1);
 			tab.summonPositions = tab.summonPositions.filter((p) => p.id !== dollId);

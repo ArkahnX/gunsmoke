@@ -167,6 +167,54 @@ export function drawHalfCover(ctx: CanvasRenderingContext2D, c: number, r: numbe
 	ctx.stroke();
 }
 
+/** A floor-level cell nothing can enter: a dark pit with diagonal hatching. */
+export function drawImpassable(ctx: CanvasRenderingContext2D, c: number, r: number) {
+	const x = cellX(c),
+		y = cellY(r);
+	ctx.fillStyle = "#0a0a0c";
+	ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
+	ctx.save();
+	ctx.beginPath();
+	ctx.rect(x, y, TILE_SIZE, TILE_SIZE);
+	ctx.clip();
+	ctx.strokeStyle = "#3a1c1c";
+	ctx.lineWidth = 2;
+	ctx.beginPath();
+	for (let d = -TILE_SIZE; d < TILE_SIZE; d += Math.max(6, Math.round(TILE_SIZE / 5))) {
+		ctx.moveTo(x + d, y + TILE_SIZE);
+		ctx.lineTo(x + d + TILE_SIZE, y);
+	}
+	ctx.stroke();
+	ctx.restore();
+	ctx.strokeStyle = "#552a2a";
+	ctx.lineWidth = 1;
+	ctx.strokeRect(x + 0.5, y + 0.5, TILE_SIZE - 1, TILE_SIZE - 1);
+}
+
+/**
+ * A unit that stands on this cell all fight: a raised 1×1 block, red for an enemy and teal for an ally, with the first
+ * letter of its name (or "E" / "A" when the map doesn't say which unit it is).
+ */
+export function drawFixture(ctx: CanvasRenderingContext2D, c: number, r: number, ally: boolean) {
+	const x = cellX(c),
+		y = cellY(r);
+	const blockTop = y - HALF_HEIGHT;
+	const [body, top, edge, text] = ally ? ["#0a2a2a", "#104040", "#3aa0a0", "#9ae0e0"] : ["#2a0a0a", "#401010", "#a03a3a", "#e09a9a"];
+	ctx.fillStyle = body;
+	ctx.fillRect(x + 2, blockTop + 2, TILE_SIZE - 4, TILE_SIZE + HALF_HEIGHT - 4);
+	ctx.fillStyle = top;
+	ctx.fillRect(x + 3, blockTop + 3, TILE_SIZE - 6, TILE_SIZE - 6);
+	ctx.strokeStyle = edge;
+	ctx.lineWidth = 1;
+	ctx.strokeRect(x + 3.5, blockTop + 3.5, TILE_SIZE - 7, TILE_SIZE - 7);
+	const fontSize = Math.max(8, Math.round(TILE_SIZE * 0.4));
+	ctx.font = `bold ${fontSize}px Roboto, sans-serif`;
+	ctx.textAlign = "center";
+	ctx.textBaseline = "middle";
+	ctx.fillStyle = text;
+	ctx.fillText(ally ? "A" : "E", x + TILE_SIZE / 2, blockTop + TILE_SIZE / 2);
+}
+
 export function drawFullCover(ctx: CanvasRenderingContext2D, c: number, r: number) {
 	const x = cellX(c),
 		y = cellY(r);

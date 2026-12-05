@@ -505,7 +505,15 @@ function checkSharedKeys(save: SaveV9, ctx: Context, report: Report) {
 	}
 }
 
-const BLOCKING_TILES = [TileType.HalfCover, TileType.FullCover, TileType.BossCover, TileType.BossOrigin];
+const BLOCKING_TILES = [
+	TileType.HalfCover,
+	TileType.FullCover,
+	TileType.BossCover,
+	TileType.BossOrigin,
+	TileType.Impassable,
+	TileType.EnemyFixture,
+	TileType.AllyFixture,
+];
 
 /** Grid cells taken by any doll or summon on the turn. */
 function occupiedCells(tab: SaveV9TabData, map: MapGrid): Set<number> {
@@ -742,7 +750,7 @@ function locationSubject(location: SaveLocation): DollId | SummonId | undefined 
 		case LocationKey.ActionList:
 			return location.ownerId;
 		case LocationKey.ActionOrder:
-			return state.tabData[location.tab]?.actionOrder[location.index] as DollId | SummonId | undefined;
+			return state.tabData[location.tab]?.actionOrder[location.index];
 		case LocationKey.SummonPosition:
 			return (state.tabData[location.tab]?.summonPositions[location.index] as SaveV9TabData["summonPositions"][number] | undefined)
 				?.id;

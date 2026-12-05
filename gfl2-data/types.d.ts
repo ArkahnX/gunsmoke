@@ -161,18 +161,26 @@ export type MapId = `${IdKey.Maps}${string}`;
 
 export interface GunsmokeMap {
 	id: MapId;
-	/** The boss of its lowest stage */
+	/** The boss of its lowest stage and its span of numbered seasons, e.g. "Nemertea - Xenotype (S7-9)" */
 	name: string;
 	width: number;
 	height: number;
 	/** Spawn tile indexes, in the game's birth point order */
 	priority: number[];
-	/** Row-major (`row * width + col`), gunsmoke `TileType` flags OR-ed together */
+	/** Row-major (`row * width + col`), gunsmoke `TileType` flags OR-ed together; walls only as BoundaryBelow / BoundaryRight */
 	tiles: number[];
+	/** The units on the EnemyFixture / AllyFixture tiles, by tile, ascending */
+	fixtures: GunsmokeMapFixture[];
 	/** StageData ids fought on this map, ascending */
 	stageIds: number[];
 	/** The bosses of those stages' seasons */
 	bossIds: EnemyId[];
+}
+
+export interface GunsmokeMapFixture {
+	/** Tile index, `row * width + col` */
+	tile: number;
+	enemyId: EnemyId;
 }
 
 export type AttachmentId = `${IdKey.Attachments}${string}`;

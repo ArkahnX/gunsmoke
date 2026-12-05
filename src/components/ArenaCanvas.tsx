@@ -8,7 +8,7 @@ import Modal from "./modals/Modal";
 import SetupSidebar from "./SetupSidebar";
 import ActionSidebar from "./ActionSidebar";
 import { coords, setCoords } from "../store/uiState";
-import { gridKey, isTileType, mapGrid } from "../store/mapGrid";
+import { gridKey, isBlockedTile, isTileType, mapGrid } from "../store/mapGrid";
 import { localState, state } from "../store/appState";
 import { placeDoll, placeSummon, removeDollOrSummon, swapPositions } from "../store/placement";
 import { drawGhostOnCanvas } from "../canvas/drawEntities";
@@ -16,7 +16,6 @@ import { DollId, SummonId } from "../../gfl2-data/types";
 import { hasPrefix } from "../store/gameData";
 import { IdKey } from "../../gfl2-data/enums";
 
-// eslint-disable-next-line no-unassigned-vars
 let canvasEl!: HTMLCanvasElement;
 let ctx: CanvasRenderingContext2D;
 let dpr = 1;
@@ -322,12 +321,7 @@ function getDragStatus(tileX: number, tileY: number, id: string, instanceId: str
 	const isSetup = localState.currentTab === 0;
 	const isSpawnTile = isTileType(cell, TileType.Spawn);
 	const inBounds = tileX >= 0 && tileX < mapGrid.width && tileY >= 0 && tileY < mapGrid.height;
-	const isBlocked =
-		isTileType(cell, TileType.HalfCover) ||
-		isTileType(cell, TileType.FullCover) ||
-		isTileType(cell, TileType.BossCover) ||
-		isTileType(cell, TileType.BossOrigin);
-	if (!inBounds || (isSetup && !isSpawnTile) || (!isSetup && isBlocked)) return DragStatus.Blocked;
+	if (!inBounds || (isSetup && !isSpawnTile) || (!isSetup && isBlockedTile(cell))) return DragStatus.Blocked;
 	const tab = state.tabData[localState.currentTab];
 	for (const [dollId, pos] of Object.entries(tab.dollPositions)) {
 		if (pos.x === tileX && pos.y === tileY && dollId !== id) return DragStatus.Swap;
@@ -450,7 +444,11 @@ export default function ArenaCanvas() {
 				onPointerDown={handlePointerDown}
 				onPointerMove={handlePointerMove}
 				onPointerUp={handlePointerUp}>
-				<canvas ref={canvasEl} />
+				<canvas
+					ref={(el) => {
+						canvasEl = el;
+					}}
+				/>
 				{/* Coords overlay */}
 				<div class="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 rounded-3xl bg-black/80 px-4 py-1.5 font-mono text-xs text-lime-400">
 					{coords() || "00,00"}

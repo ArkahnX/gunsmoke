@@ -1,123 +1,63 @@
 import { CUSTOM_MAP_SLOTS_KEY, MAP_SLOT_COUNT, MAX_MAP_SIZE, MIN_MAP_SIZE, V7_EDITOR_MAP_KEY } from "../types/constants";
 import { MapGrid, TileType } from "../types";
+import { CurrentSave } from "../types/saves";
 import { createSignal } from "solid-js";
 import { produce } from "solid-js/store";
-import { fillGrid, gridKey, isTileType, mapGrid } from "../store/mapGrid";
+import { fillGrid, isTileType, mapGrid, normalizeBoundaries } from "../store/mapGrid";
 import { setState, state } from "../store/appState";
 import { localStorageLoad, saveToLocalStorage } from "../store/storage";
 import { log } from "../log";
+import mapData from "../../gfl2-data/maps.json";
+import type { CombinedMaps, MapId } from "../../gfl2-data/types";
+import { isLegacyMapName, migrateLegacyMap } from "./legacyMaps";
 
-const empty__ = TileType.Empty;
-const spawn__ = TileType.Spawn;
-const hbound_ = TileType.HBoundary;
-const hvbound = TileType.HBoundary | TileType.VBoundary;
-const hspawn_ = TileType.HBoundary | TileType.Spawn;
-const vbound_ = TileType.VBoundary;
-const vspawn_ = TileType.VBoundary | TileType.Spawn;
-const hcover_ = TileType.HalfCover;
-const fcover_ = TileType.FullCover;
-const bosssub = TileType.BossCover;
-const bossman = TileType.BossOrigin;
+/** The map a new timeline starts on, and the fallback for an unknown one */
+const DEFAULT_MAP_ID: MapId = "p8";
 
-// prettier-ignore
-const maps: MapGrid[] = [{id: "temblorTitan", name:"Temblor Titan", width:15, height:15, locked: true, default: true,
-		priority:[gridKey(7, 12, 15), gridKey(8, 12, 15), gridKey(7, 13, 15), gridKey(8, 13, 15), gridKey(6, 1, 15), gridKey(7, 1, 15), gridKey(6, 2, 15), gridKey(7, 2, 15)],
-	tiles: [
-		empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__,
-		empty__, empty__, hcover_, empty__, empty__, empty__, spawn__, spawn__, empty__, hbound_, empty__, empty__, empty__, empty__, empty__,
-		empty__, empty__, hcover_, empty__, empty__, empty__, hspawn_, hspawn_, empty__, hbound_, hcover_, hcover_, hcover_, empty__, empty__,
-		empty__, empty__, hcover_, hcover_, hbound_, empty__, hbound_, hbound_, empty__, empty__, empty__, empty__, hcover_, hbound_, empty__,
-		empty__, empty__, empty__, empty__, hbound_, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, hbound_, empty__,
-		empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__,
-		empty__, empty__, hvbound, vbound_, empty__, empty__, bosssub, bosssub, bosssub, empty__, empty__, vbound_, vbound_, empty__, empty__,
-		empty__, empty__, hvbound, vbound_, empty__, empty__, bosssub, bossman, bosssub, empty__, empty__, vbound_, vbound_, empty__, empty__,
-		empty__, empty__, empty__, empty__, empty__, empty__, bosssub, bosssub, bosssub, empty__, empty__, empty__, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, hcover_, empty__, empty__,
-		empty__, hbound_, empty__, vbound_, vbound_, empty__, empty__, hbound_, hbound_, empty__, empty__, hbound_, hcover_, empty__, empty__,
-		empty__, hbound_, hcover_, hcover_, hcover_, empty__, empty__, hspawn_, hspawn_, empty__, empty__, hbound_, hcover_, empty__, empty__,
-		empty__, empty__, empty__, empty__, empty__, empty__, empty__, spawn__, spawn__, empty__, empty__, empty__, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__,
-	]},{id: "brokenHornBeasteel", name:"Broken-Horn Beasteel", width:18, height:22, locked: true, default: false,
-		priority:[gridKey(1, 13, 18), gridKey(1, 12, 18), gridKey(1, 8, 18), gridKey(1, 7, 18), gridKey(5, 2, 18), gridKey(6, 2, 18), gridKey(10, 2, 18), gridKey(11, 2, 18), gridKey(16, 7, 18), gridKey(16, 8, 18), gridKey(16, 12, 18), gridKey(16, 13, 18), gridKey(11, 18, 18), gridKey(10, 18, 18), gridKey(6, 18, 18), gridKey(5, 18, 18)],
-	tiles: [
-		fcover_, fcover_, fcover_, fcover_, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, fcover_, fcover_, fcover_, fcover_, fcover_,
-		empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, fcover_,
-		empty__, empty__, empty__, empty__, empty__, spawn__, spawn__, empty__, empty__, empty__, spawn__, spawn__, empty__, empty__, empty__, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__,
-		empty__, empty__, empty__, hcover_, hcover_, empty__, hcover_, hcover_, hcover_, hcover_, hbound_, empty__, hcover_, hcover_, empty__, empty__, empty__, empty__,
-		empty__, empty__, vbound_, vbound_, empty__, empty__, empty__, empty__, empty__, empty__, hbound_, empty__, empty__, empty__, empty__, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, hcover_, empty__, empty__, empty__,
-		empty__, spawn__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, spawn__, empty__,
-		empty__, spawn__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, spawn__, empty__,
-		empty__, empty__, vbound_, vbound_, empty__, empty__, empty__, bosssub, bosssub, bosssub, empty__, empty__, empty__, empty__, hcover_, empty__, empty__, empty__,
-		empty__, empty__, hcover_, empty__, empty__, empty__, empty__, bosssub, bossman, bosssub, empty__, empty__, empty__, empty__, hcover_, empty__, empty__, empty__,
-		empty__, empty__, hcover_, empty__, empty__, empty__, empty__, bosssub, bosssub, bosssub, empty__, empty__, empty__, vbound_, vbound_, empty__, empty__, empty__,
-		empty__, spawn__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, spawn__, empty__,
-		empty__, spawn__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, spawn__, empty__,
-		empty__, empty__, hcover_, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__,
-		empty__, empty__, empty__, hbound_, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, vbound_, vbound_, empty__, empty__, empty__,
-		empty__, empty__, empty__, hbound_, hcover_, hcover_, empty__, hcover_, hcover_, hcover_, empty__, hcover_, hcover_, hcover_, empty__, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, empty__, spawn__, spawn__, empty__, empty__, empty__, spawn__, spawn__, empty__, empty__, empty__, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, fcover_,
-		fcover_, fcover_, fcover_, fcover_, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, fcover_, fcover_, fcover_, fcover_, fcover_,
-		fcover_, fcover_, fcover_, fcover_, fcover_, fcover_, fcover_, empty__, empty__, empty__, fcover_, fcover_, fcover_, fcover_, fcover_, fcover_, fcover_, fcover_,
-	]}, {id: "tuskBeasteel", name: "Tusk Beasteel", width: 21, height: 21, locked: true,
-	priority:[],
-	tiles: [
-		empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__,
-		empty__, empty__, empty__, hcover_, hcover_, hcover_, empty__, empty__, empty__, hbound_, hbound_, hbound_, empty__, empty__, empty__, hcover_, hcover_, hcover_, empty__, empty__, empty__,
-		empty__, empty__, empty__, hcover_, empty__, empty__, empty__, empty__, empty__, hbound_, hbound_, hbound_, empty__, empty__, empty__, empty__, empty__, hcover_, empty__, empty__, empty__,
-		empty__, empty__, empty__, hcover_, empty__, empty__, empty__, spawn__, empty__, empty__, spawn__, empty__, empty__, spawn__, hcover_, empty__, empty__, hcover_, empty__, empty__, empty__,
-		empty__, empty__, empty__, hcover_, empty__, empty__, hcover_, hcover_, hbound_, empty__, empty__, empty__, hbound_, hbound_, hcover_, empty__, empty__, hcover_, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, empty__, empty__, hcover_, empty__, hbound_, empty__, empty__, empty__, hbound_, hbound_, empty__, empty__, empty__, hcover_, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, empty__, spawn__, hcover_, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, spawn__, fcover_, empty__, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, empty__, empty__, hcover_, empty__, empty__, bosssub, bosssub, bosssub, empty__, empty__, empty__, empty__, fcover_, empty__, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, bosssub, bossman, bosssub, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, fcover_, empty__, empty__, empty__, empty__, bosssub, bosssub, bosssub, empty__, empty__, hcover_, empty__, empty__, empty__, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, fcover_, spawn__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, hcover_, spawn__, empty__, empty__, empty__, empty__, empty__,
-		empty__, empty__, empty__, hcover_, empty__, empty__, empty__, hbound_, hbound_, empty__, empty__, empty__, hbound_, empty__, hcover_, empty__, empty__, empty__, empty__, empty__, empty__,
-		empty__, empty__, empty__, hcover_, empty__, empty__, hcover_, hbound_, hbound_, empty__, empty__, empty__, hbound_, hcover_, hcover_, empty__, empty__, hcover_, empty__, empty__, empty__,
-		empty__, empty__, empty__, hcover_, empty__, empty__, hcover_, spawn__, empty__, empty__, spawn__, empty__, empty__, spawn__, empty__, empty__, empty__, hcover_, empty__, empty__, empty__,
-		empty__, empty__, empty__, hcover_, empty__, empty__, empty__, empty__, empty__, hbound_, hbound_, hbound_, empty__, empty__, empty__, empty__, empty__, hcover_, empty__, empty__, empty__,
-		empty__, empty__, empty__, hcover_, hcover_, hcover_, empty__, empty__, empty__, hbound_, hbound_, hbound_, empty__, empty__, empty__, hcover_, hcover_, hcover_, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__
-	]}, {id: "bladeGuardTitan", name:"Blade Guard Titan", width: 16, height: 16, locked: true,
-		priority:[gridKey(4, 6, 16), gridKey(4, 8, 16), gridKey(9, 11, 16), gridKey(7, 11, 16), gridKey(8, 13, 16), gridKey(2, 7, 16), gridKey(14, 7, 16), gridKey(12, 8, 16), gridKey(12, 6, 16), gridKey(8, 1, 16), gridKey(7, 3, 16), gridKey(9, 3, 16)],
-		tiles: [
-		empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, vbound_, vbound_, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, hcover_, empty__, empty__, empty__, spawn__, empty__, empty__, vbound_, vbound_, empty__, empty__, empty__,
-		empty__, empty__, hbound_, hbound_, hcover_, empty__, empty__, empty__, hcover_, empty__, empty__, empty__, fcover_, fcover_, empty__, empty__,
-		empty__, empty__, hbound_, hbound_, empty__, empty__, hcover_, hspawn_, empty__, hspawn_, hcover_, empty__, empty__, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, empty__, empty__, empty__, hbound_, hbound_, hbound_, empty__, empty__, empty__, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, hcover_, empty__, empty__, empty__, hbound_, empty__, empty__, empty__, hcover_, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, vspawn_, vbound_, empty__, bosssub, bosssub, bosssub, empty__, vbound_, vspawn_, empty__, empty__, empty__,
-		empty__, empty__, spawn__, hcover_, empty__, vbound_, vbound_, bosssub, bossman, bosssub, vbound_, vbound_, empty__, hcover_, spawn__, empty__,
-		empty__, empty__, empty__, empty__, vspawn_, vbound_, empty__, bosssub, bosssub, bosssub, empty__, vbound_, vspawn_, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, hcover_, empty__, empty__, empty__, hbound_, empty__, empty__, empty__, hcover_, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, empty__, empty__, empty__, hbound_, hbound_, hbound_, empty__, empty__, empty__, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, empty__, empty__, hcover_, hspawn_, empty__, hspawn_, hcover_, empty__, empty__, hbound_, hbound_, empty__,
-		empty__, empty__, empty__, fcover_, fcover_, empty__, empty__, empty__, hcover_, empty__, empty__, empty__, hcover_, hbound_, hbound_, empty__,
-		empty__, empty__, empty__, empty__, vbound_, vbound_, empty__, empty__, spawn__, empty__, empty__, empty__, hcover_, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, vbound_, vbound_, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__,
-		empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__, empty__
-	]}];
+const maps: MapGrid[] = Object.values((mapData as CombinedMaps).data).map((map) => ({
+	id: map.id,
+	name: map.name,
+	width: map.width,
+	height: map.height,
+	locked: true,
+	default: map.id === DEFAULT_MAP_ID,
+	priority: [...map.priority],
+	// the data stores TileType flags as plain numbers
+	tiles: [...map.tiles] as unknown[] as TileType[],
+}));
 
 function emptyMap(width: number, height: number) {
-	return Array(width * height).fill(empty__) as TileType[];
+	return Array(width * height).fill(TileType.Empty) as TileType[];
 }
 
 export function isBuiltInMap(name: string): boolean {
 	return maps.some((map) => map.name === name);
 }
 
+export function isReservedMapName(name: string): boolean {
+	return isBuiltInMap(name) || isLegacyMapName(name);
+}
+
 export function builtInMaps(): readonly MapGrid[] {
 	return maps;
+}
+
+function builtInMapName(id: MapId): string {
+	const map = maps.find((map) => map.id === id);
+	if (!map) throw new Error(`Built-in map ${id} not found`);
+	return map.name;
+}
+
+export function migrateSaveMap(save: CurrentSave): CurrentSave {
+	const migrated = migrateLegacyMap(save, builtInMapName);
+	if (migrated !== save) log.info(`Moved the timeline from the old map "${save.map}" to "${migrated.map}"`);
+	const custom = migrated.customMap;
+	if (custom?.name === migrated.map && isReservedMapName(custom.name)) {
+		const name = uniqueMapName(custom.name, []);
+		log.info(`Renamed the timeline's custom map "${custom.name}" to "${name}", since a built-in map has that name`);
+		return { ...migrated, map: name, customMap: { ...custom, name } };
+	}
+	return migrated;
 }
 
 /** The map called `name`: a built-in, else the timeline's own copy (`customMap`), else a slot. */
@@ -167,9 +107,16 @@ export function selectMap(map: MapGrid) {
 	fillGrid(map);
 }
 
-/** Only the fields a map is shared with, as fresh arrays (also unwraps store proxies, which can't be cloned). */
 export function toPlainMap(map: MapGrid): MapGrid {
-	return { id: map.id, name: map.name, width: map.width, height: map.height, priority: [...map.priority], tiles: [...map.tiles] };
+	const plain: MapGrid = {
+		id: map.id,
+		name: map.name,
+		width: map.width,
+		height: map.height,
+		priority: [...map.priority],
+		tiles: [...map.tiles],
+	};
+	return plain;
 }
 
 export function newMapId() {
@@ -213,19 +160,37 @@ export function currentMapLabel(): string {
 	return slot ? slotLabel(index, slot) : timelineMapLabel(state.customMap);
 }
 
-/** Reads the slots from storage; the first time, a map from the old single-map editor moves into slot 1. */
+/**
+ * Reads the slots from storage; the first time, a map from the old single-map editor moves into slot 1. A slot map
+ * named like a built-in map (one that came with a game-data update) is renamed.
+ */
 export function loadSlots() {
 	const stored = localStorageLoad(CUSTOM_MAP_SLOTS_KEY);
+	let changed = false;
 	const list = Array.from({ length: MAP_SLOT_COUNT }, (_, i): MapGrid | null => {
 		const raw: unknown = Array.isArray(stored) ? (stored as unknown[])[i] : null;
 		if (raw == null) return null;
 		try {
-			return checkMap(raw);
+			const map = checkMap(raw);
+			// an old slot's walls were converted to one flag per wall: store the converted copy
+			if (JSON.stringify(map.tiles) !== JSON.stringify((raw as { tiles?: unknown }).tiles)) {
+				log.info(`Converted the walls of the map in slot ${i + 1} to the new format`);
+				changed = true;
+			}
+			return map;
 		} catch (e) {
 			log.warn(`Custom map slot ${i + 1} couldn't be read, so it was left empty`, e);
 			return null;
 		}
 	});
+	for (const [i, map] of list.entries()) {
+		if (map && isReservedMapName(map.name)) {
+			const name = uniqueMapName(map.name, list, i);
+			log.info(`Renamed the map in slot ${i + 1} from "${map.name}" to "${name}", since a built-in map has that name`);
+			map.name = name;
+			changed = true;
+		}
+	}
 	if (!list.some((map) => map !== null)) {
 		const legacy = localStorageLoad(V7_EDITOR_MAP_KEY);
 		if (legacy != null) {
@@ -234,12 +199,13 @@ export function loadSlots() {
 				map.id = newMapId();
 				map.name = uniqueMapName(map.name, list);
 				list[0] = map;
-				localStorage.setItem(CUSTOM_MAP_SLOTS_KEY, JSON.stringify(list));
+				changed = true;
 			} catch (e) {
 				log.warn("The old custom map couldn't be read, so it wasn't moved into a slot", e);
 			}
 		}
 	}
+	if (changed) localStorage.setItem(CUSTOM_MAP_SLOTS_KEY, JSON.stringify(list));
 	setSlotMaps(list);
 }
 
@@ -281,7 +247,7 @@ export function mapNameProblem(name: string, index: number): string | null {
 	const trimmed = name.trim();
 	if (!trimmed) return "Give the map a name";
 	if (trimmed.length > 40) return "Keep the name to 40 characters or fewer";
-	if (isBuiltInMap(trimmed)) return `"${trimmed}" is already a built-in map`;
+	if (isReservedMapName(trimmed)) return `"${trimmed}" is already a built-in map`;
 	if (slots().some((map, i) => i !== index && map?.name === trimmed)) return `Another slot already has a map called "${trimmed}"`;
 	return null;
 }
@@ -289,7 +255,7 @@ export function mapNameProblem(name: string, index: number): string | null {
 /** `name`, or `name (2)`, `name (3)`… if a built-in map or another slot already uses it. */
 export function uniqueMapName(name: string, others: readonly (MapGrid | null)[] = slots(), skip = -1): string {
 	const base = name.trim().slice(0, 36) || "Custom Map";
-	const taken = (candidate: string) => isBuiltInMap(candidate) || others.some((map, i) => i !== skip && map?.name === candidate);
+	const taken = (candidate: string) => isReservedMapName(candidate) || others.some((map, i) => i !== skip && map?.name === candidate);
 	if (!taken(base)) return base;
 	let n = 2;
 	while (taken(`${base} (${n})`)) n++;
@@ -329,9 +295,11 @@ export function parseMapJson(text: string): MapGrid {
 }
 
 /** Every TileType flag set at once */
-const ALL_TILE_BITS = 127;
+const ALL_TILE_BITS = 4095;
 
-/** `raw` as a map, keeping its id, with priorities that don't point at a spawn dropped; throws when it isn't one. */
+/**
+ * `raw` as a map, keeping its id, with priorities that don't point at a spawn dropped; old pair-flag walls are converted (normalizeBoundaries). Throws when it isn't a map.
+ */
 export function checkMap(raw: unknown): MapGrid {
 	if (typeof raw !== "object" || raw === null || Array.isArray(raw)) throw new Error("That isn't a map");
 	const data = raw as Record<string, unknown>;
@@ -343,9 +311,10 @@ export function checkMap(raw: unknown): MapGrid {
 	if (!Array.isArray(tiles) || tiles.length !== width * height) {
 		throw new Error(`"tiles" must list ${width * height} tiles (width × height)`);
 	}
-	const isTile = (tile: unknown): tile is TileType => typeof tile === "number" && Number.isInteger(tile) && tile >= 0 && tile <= ALL_TILE_BITS;
+	const isTile = (tile: unknown): tile is TileType =>
+		typeof tile === "number" && Number.isInteger(tile) && tile >= 0 && tile <= ALL_TILE_BITS;
 	if (!tiles.every(isTile)) throw new Error(`"tiles" has an unknown tile type`);
-	const typed = tiles;
+	const typed = normalizeBoundaries(width, height, tiles);
 	if (typed.filter((tile) => isTileType(tile, TileType.BossOrigin)).length > 1) throw new Error("A map can only have one boss");
 	const name = typeof data.name === "string" && data.name.trim() ? data.name.trim().slice(0, 40) : "Custom Map";
 	const ranks: unknown[] = Array.isArray(priority) ? priority : [];
@@ -359,5 +328,6 @@ export function checkMap(raw: unknown): MapGrid {
 			ranks.indexOf(index) === i
 	);
 	const id = typeof data.id === "string" && data.id ? data.id : newMapId();
-	return { id, name, width, height, priority: cleanPriority, tiles: [...typed] };
+	const map: MapGrid = { id, name, width, height, priority: cleanPriority, tiles: typed };
+	return map;
 }

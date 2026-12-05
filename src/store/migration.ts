@@ -18,7 +18,7 @@ import {
 	SaveV8TabData,
 } from "../types/saves";
 import idMapping from "../../gfl2-data/id-mapping.json";
-import { AttachmentId, BuffId, Doll, KeyId, RemoldingId, SkillId, DollId, Summon, SummonId, WeaponId } from "../../gfl2-data/types";
+import { AttachmentId, BuffId, Doll, KeyId, SkillId, DollId, Summon, SummonId, WeaponId } from "../../gfl2-data/types";
 import { getMapByName, isBuiltInMap } from "../canvas/editorMap";
 import {
 	getDollById,
@@ -109,7 +109,7 @@ function mapDollEquipment(d: SaveV9SelectedDoll): DollEquipment {
 		keys: d.keys.filter((k): k is KeyId => k !== "").map((id) => ({ id, stats: {} })),
 		remolding: {
 			level: d.remoldingLvl,
-			stats: {} as Record<RemoldingId, number>,
+			stats: {},
 		},
 		gun: {
 			id: d.gun,
@@ -267,12 +267,7 @@ export function v8ToV9(save: SaveV8): SaveV9 {
 	// bugfix to get rid of anything not a doll from dollPositions
 	const tabDataBugfix = structuredClone(save.tabData);
 	for (const tab of tabDataBugfix) {
-		for (const key of Object.keys(tab.dollPositions)) {
-			if (!hasPrefix(key, IdKey.Dolls)) {
-				// eslint-disable-next-line @typescript-eslint/no-dynamic-delete
-				delete tab.dollPositions[key];
-			}
-		}
+		tab.dollPositions = Object.fromEntries(Object.entries(tab.dollPositions).filter(([key]) => hasPrefix(key, IdKey.Dolls)));
 	}
 	// dolls first: summon and skill ids resolve against the migrated dolls' fortification and keys
 	const newSelectedDolls: SaveV9SelectedDoll[] = save.selectedDolls.map(v8ToV9SelectedDoll);
@@ -289,7 +284,7 @@ export function v8ToV9(save: SaveV8): SaveV9 {
 	}));
 	return {
 		selectedDolls: newSelectedDolls,
-		// older v8 saves can be missing the map
+		// older v8 saves can be missing the map. Keep the old name so the map is properly upconverted by migrateSaveMap
 		map: save.map ?? "Blade Guard Titan",
 		score: save.score,
 		description: save.description,
@@ -466,6 +461,7 @@ export function v7ToV8(data: SaveV7): SaveV8 {
 	return {
 		selectedDolls: v8SelectedDolls,
 		currentTab: data.currentTab,
+		// Keep the old name so the map is properly upconverted by migrateSaveMap
 		map: data.map ?? "Tusk Beasteel",
 		score: 0,
 		description: "",

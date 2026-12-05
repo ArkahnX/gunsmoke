@@ -1,6 +1,6 @@
 import { state } from "../store/appState";
 import { getDollByDollOrSummon, getSelectedDoll, getSummonById } from "../store/gameData";
-import { getBoss, gridKey, isTileType, mapGrid } from "../store/mapGrid";
+import { getBoss, gridKey, isBlockedTile, isTileType, mapGrid } from "../store/mapGrid";
 import { getDollStartingPosition } from "../store/placement";
 import { DragState, MapDollInfo, TileType } from "../types";
 import { isRenderable } from "../store/validation";
@@ -9,18 +9,12 @@ import { LocationKey } from "../types/issues";
 function obscured(x: number, y: number, dollId: string, instanceId: string | null, dollGrid?: MapDollInfo[]) {
 	const tileBelow = mapGrid.tiles[gridKey(x, y + 1)];
 	const currentTile = mapGrid.tiles[gridKey(x, y)];
-	// if there is a boundary below
-	if (currentTile && tileBelow && isTileType(currentTile, TileType.HBoundary) && isTileType(tileBelow, TileType.HBoundary)) return true;
+	// if there is a wall on this cell's bottom edge
+	if (currentTile && tileBelow !== undefined && isTileType(currentTile, TileType.BoundaryBelow)) return true;
 
 	// if there is a solid tile below
 	if (tileBelow) {
-		if (
-			isTileType(tileBelow, TileType.BossCover) ||
-			isTileType(tileBelow, TileType.BossOrigin) ||
-			isTileType(tileBelow, TileType.HalfCover) ||
-			isTileType(tileBelow, TileType.FullCover)
-		)
-			return true;
+		if (isBlockedTile(tileBelow) && !isTileType(tileBelow, TileType.Impassable)) return true;
 	}
 	// if there is a doll below
 	if (dollGrid) {

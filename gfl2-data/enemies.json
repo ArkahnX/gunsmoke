@@ -960,6 +960,89 @@
 				]
 			}
 		},
+		"e12": {
+			"id": "e12",
+			"name": "Bulwark Link",
+			"icon": "images/enemies/bulwark-link/Monster_Bust_Mecha_Device2.webp",
+			"weakElements": [
+				4
+			],
+			"weakWeapons": [
+				1,
+				4
+			],
+			"skills": [
+				{
+					"id": "s1t3",
+					"name": "Wide-Area Forcefield",
+					"type": 5,
+					"damage": [
+						1
+					],
+					"tags": [
+						"Passive",
+						"Active",
+						"AoE"
+					],
+					"range": "Self",
+					"shape": "Target",
+					"selects": [
+						4
+					],
+					"affects": [
+						1
+					],
+					"mode": 1,
+					"description": "Linked to all allied units. All other allied units gain <c1>{bhy}</c>. When this unit is destroyed, the link effect is removed. At the start of its turn, it locks onto the <c2>2</c> enemies with the <c2>highest HP</c> and <c2>lowest HP</c>, then deals AoE Physical damage equal to <c2>50%</c> of attack to <c2>the targets and all enemy units within 2 tiles of the targets</c>.",
+					"icon": "images/enemies/bulwark-link/Skill_Tank_Passive_7.webp"
+				},
+				{
+					"id": "s1t1",
+					"name": "Field Charge",
+					"type": 5,
+					"damage": [
+						1
+					],
+					"tags": [
+						"Passive"
+					],
+					"range": "Self",
+					"shape": "Target",
+					"selects": [
+						4
+					],
+					"affects": [
+						1
+					],
+					"mode": 1,
+					"description": "Equipped with special sensor modules. When attacked by the <c2>Festungskanone</c>, gains <c1>{bhr}</c> for <c2>2 turns</c>.",
+					"icon": "images/enemies/bulwark-link/Skill_Tank_Passive_9.webp"
+				},
+				{
+					"id": "s1t2",
+					"name": "Festungsmauer",
+					"type": 5,
+					"damage": [
+						1
+					],
+					"tags": [
+						"Passive"
+					],
+					"range": "Self",
+					"shape": "Target",
+					"selects": [
+						4
+					],
+					"affects": [
+						1
+					],
+					"mode": 1,
+					"description": "When stability is <c2>greater than 0</c>, damage taken is reduced by <c2>80%</c>. After suffering Stability Break, it will not regain stability under any circumstances.",
+					"icon": "images/enemies/bulwark-link/Skill_GuildTank_Passive_6.webp"
+				}
+			],
+			"skillOrder": {}
+		},
 		"e4": {
 			"id": "e4",
 			"name": "Chaos: Vengeant",
@@ -1608,6 +1691,113 @@
 					"s14q"
 				]
 			}
+		},
+		"e11": {
+			"id": "e11",
+			"name": "Detector Link",
+			"icon": "images/enemies/detector-link/Monster_Bust_Mecha_Device2.webp",
+			"weakElements": [
+				2,
+				3
+			],
+			"weakWeapons": [
+				2,
+				3,
+				5
+			],
+			"skills": [
+				{
+					"id": "s1t0",
+					"name": "Fire Control Prediction",
+					"type": 5,
+					"damage": [
+						1
+					],
+					"tags": [
+						"Passive",
+						"Active",
+						"AoE"
+					],
+					"range": "Self",
+					"shape": "Target",
+					"selects": [
+						4
+					],
+					"affects": [
+						1
+					],
+					"mode": 1,
+					"description": "Is linked to the <c2>Deichgraf - Festung</c>. When this unit gains <c1>{bht}</c>, the <c2>Deichgraf - Festung</c> gains <c1>{bi0}</c>. When this unit is destroyed, the link effect is nullified. At the start of its turn, it locks onto the <c2>2 enemy units</c> with the <c2>highest attack</c> and <c2>lowest attack</c> and deals AoE Physical damage equal to <c2>50%</c> of attack to <c2>the targets and all enemy units within 2 tiles of the targets</c>.",
+					"icon": "images/enemies/detector-link/Skill_Tank_Passive_7.webp"
+				},
+				{
+					"id": "s1sx",
+					"name": "Fire Control Crash",
+					"type": 5,
+					"damage": [
+						1
+					],
+					"tags": [
+						"Passive"
+					],
+					"range": "Self",
+					"shape": "Target",
+					"selects": [
+						4
+					],
+					"affects": [
+						1
+					],
+					"mode": 1,
+					"description": "Equipped with special sensor modules. When attacked by the <c2>Festungskanone</c>, removes the <c1>{bht}</c> effect",
+					"icon": "images/enemies/detector-link/Skill_Tank_Passive_9.webp"
+				},
+				{
+					"id": "s1sy",
+					"name": "Damaged Lockon",
+					"type": 5,
+					"damage": [
+						1
+					],
+					"tags": [
+						"Passive"
+					],
+					"range": "Self",
+					"shape": "Target",
+					"selects": [
+						4
+					],
+					"affects": [
+						1
+					],
+					"mode": 1,
+					"description": "If this unit has the <c1>{bht}</c> effect when it is destroyed, applies <c1>{bs0}</c> to all enemy units.",
+					"icon": "images/enemies/detector-link/Skill_GuildTank_Passive_8.webp"
+				},
+				{
+					"id": "s1sz",
+					"name": "Festungsmauer",
+					"type": 5,
+					"damage": [
+						1
+					],
+					"tags": [
+						"Passive"
+					],
+					"range": "Self",
+					"shape": "Target",
+					"selects": [
+						4
+					],
+					"affects": [
+						1
+					],
+					"mode": 1,
+					"description": "When stability is <c2>greater than 0</c>, damage taken is reduced by <c2>80%</c>. After suffering Stability Break, it will not regain stability under any circumstances.",
+					"icon": "images/enemies/detector-link/Skill_GuildTank_Passive_6.webp"
+				}
+			],
+			"skillOrder": {}
 		},
 		"e1": {
 			"id": "e1",
@@ -2564,6 +2754,113 @@
 				]
 			}
 		},
+		"e10": {
+			"id": "e10",
+			"name": "Jammer Link",
+			"icon": "images/enemies/jammer-link/Monster_Bust_Mecha_Device2.webp",
+			"weakElements": [
+				5,
+				6
+			],
+			"weakWeapons": [
+				1,
+				2,
+				3
+			],
+			"skills": [
+				{
+					"id": "s1sw",
+					"name": "Field Refraction",
+					"type": 5,
+					"damage": [
+						1
+					],
+					"tags": [
+						"Passive",
+						"Active",
+						"AoE"
+					],
+					"range": "Self",
+					"shape": "Target",
+					"selects": [
+						4
+					],
+					"affects": [
+						1
+					],
+					"mode": 1,
+					"description": "Is linked to the <c2>Deichgraf - Festung</c>. When this unit gains <c1>{bhs}</c>, the <c2>Deichgraf - Festung</c> gains <c1>{bhz}</c>. When this unit is destroyed, the link effect is nullified. At the start of its turn, it locks onto the <c2>2 enemy units</c> with the <c2>highest defense</c> and <c2>lowest defense</c>, then deals AoE Physical damage equal to <c2>50%</c> of attack to <c2>the targets and all enemy units within 2 tiles of the targets</c>.",
+					"icon": "images/enemies/jammer-link/Skill_Tank_Passive_7.webp"
+				},
+				{
+					"id": "s1sp",
+					"name": "Refraction Crash",
+					"type": 5,
+					"damage": [
+						1
+					],
+					"tags": [
+						"Passive"
+					],
+					"range": "Self",
+					"shape": "Target",
+					"selects": [
+						4
+					],
+					"affects": [
+						1
+					],
+					"mode": 1,
+					"description": "Equipped with special sensor modules. When attacked by the <c2>Festungskanone</c>, removes the <c1>{bhs}</c> effect",
+					"icon": "images/enemies/jammer-link/Skill_Tank_Passive_9.webp"
+				},
+				{
+					"id": "s1sq",
+					"name": "Damaged Disruption",
+					"type": 5,
+					"damage": [
+						1
+					],
+					"tags": [
+						"Passive"
+					],
+					"range": "Self",
+					"shape": "Target",
+					"selects": [
+						4
+					],
+					"affects": [
+						1
+					],
+					"mode": 1,
+					"description": "If this unit has the <c1>{bhs}</c> effect when it is destroyed, applies <c1>{brz}</c> to all enemy units.",
+					"icon": "images/enemies/jammer-link/Skill_GuildTank_Passive_8.webp"
+				},
+				{
+					"id": "s1sr",
+					"name": "Festungsmauer",
+					"type": 5,
+					"damage": [
+						1
+					],
+					"tags": [
+						"Passive"
+					],
+					"range": "Self",
+					"shape": "Target",
+					"selects": [
+						4
+					],
+					"affects": [
+						1
+					],
+					"mode": 1,
+					"description": "When stability is <c2>greater than 0</c>, damage taken is reduced by <c2>80%</c>. After suffering Stability Break, it will not regain stability under any circumstances.",
+					"icon": "images/enemies/jammer-link/Skill_GuildTank_Passive_6.webp"
+				}
+			],
+			"skillOrder": {}
+		},
 		"e2": {
 			"id": "e2",
 			"name": "Nemertea - Xenotype",
@@ -2780,6 +3077,80 @@
 					"s15h"
 				]
 			}
+		},
+		"e15": {
+			"id": "e15",
+			"name": "Pleading Deserter",
+			"icon": "images/enemies/pleading-deserter/Monster_Bust_TargetMachineN2.webp",
+			"weakElements": [
+				4,
+				6
+			],
+			"weakWeapons": [
+				5
+			],
+			"skills": [
+				{
+					"id": "s1td",
+					"name": "Genuflect",
+					"type": 5,
+					"damage": [
+						1
+					],
+					"tags": [
+						"Passive"
+					],
+					"range": "Self",
+					"shape": "Target",
+					"selects": [
+						4
+					],
+					"affects": [
+						1
+					],
+					"mode": 1,
+					"description": "At the start of battle, gains <c2>2 stacks</c> of <c1>{bi2}</c>. \nFor <c2>each</c> stack of <c1>{bi2}</c> possessed, stability damage dealt by ally units' attacks is increased by <c2>1 point</c>. \nAt the end of this unit's turn, gains <c2>1 stack</c> of <c1>{bi2}</c>, and recovers HP equal to <c2>10%</c> of attack.",
+					"icon": "images/enemies/pleading-deserter/Skill_Unite_Passive_39.webp"
+				}
+			],
+			"skillOrder": {}
+		},
+		"e13": {
+			"id": "e13",
+			"name": "Screaming Deserter",
+			"icon": "images/enemies/screaming-deserter/Monster_Bust_TargetMachineN2.webp",
+			"weakElements": [
+				4,
+				6
+			],
+			"weakWeapons": [
+				5
+			],
+			"skills": [
+				{
+					"id": "s1t7",
+					"name": "Flattery",
+					"type": 5,
+					"damage": [
+						1
+					],
+					"tags": [
+						"Passive"
+					],
+					"range": "Self",
+					"shape": "Target",
+					"selects": [
+						4
+					],
+					"affects": [
+						1
+					],
+					"mode": 1,
+					"description": "At the start of battle, gains <c2>2 stacks</c> of <c1>{bi2}</c>. \nFor <c2>each</c> stack of <c1>{bi2}</c>, damage dealt by ally units is increased by <c2>6%</c>. \nAt the end of this unit's turn, gains <c2>1 stack</c> of <c1>{bi2}</c> and recovers HP equal to <c2>10%</c> of attack.",
+					"icon": "images/enemies/screaming-deserter/Skill_Unite_Passive_39.webp"
+				}
+			],
+			"skillOrder": {}
 		},
 		"ej": {
 			"id": "ej",
@@ -4728,6 +5099,43 @@
 					"s17e"
 				]
 			}
+		},
+		"e14": {
+			"id": "e14",
+			"name": "Weeping Deserter",
+			"icon": "images/enemies/weeping-deserter/Monster_Bust_TargetMachineN2.webp",
+			"weakElements": [
+				4,
+				6
+			],
+			"weakWeapons": [
+				5
+			],
+			"skills": [
+				{
+					"id": "s1ta",
+					"name": "Contrition",
+					"type": 5,
+					"damage": [
+						1
+					],
+					"tags": [
+						"Passive"
+					],
+					"range": "Self",
+					"shape": "Target",
+					"selects": [
+						4
+					],
+					"affects": [
+						1
+					],
+					"mode": 1,
+					"description": "At the start of battle, gains <c2>2 stacks</c> of <c1>{bi2}</c>. \nFor <c2>each</c> stack of <c1>{bi2}</c> possessed, attacks from ally units ignore <c2>5%</c> of the target's defense. \nAt the end of this unit's turn, gains <c2>1 stack</c> of <c1>{bi2}</c>, and recovers HP equal to <c2>10%</c> of attack.",
+					"icon": "images/enemies/weeping-deserter/Skill_Unite_Passive_39.webp"
+				}
+			],
+			"skillOrder": {}
 		}
 	}
 }

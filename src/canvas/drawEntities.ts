@@ -6,6 +6,9 @@ import { cellCenter, mapGrid, pathfindingGrid } from "../store/mapGrid";
 import { MapDollInfo, DragState, DragStatus } from "../types";
 import { TILE_SIZE } from "../types/constants";
 
+/** Blade Titan map ID, used to show close and far dolls */
+const BLADE_TITAN_MAP_ID = "p6";
+
 export function drawPath(ctx: CanvasRenderingContext2D, doll: MapDollInfo) {
 	const aStarInstance = new AStarFinder({
 		grid: pathfindingGrid(),
@@ -115,7 +118,7 @@ export function drawDollLabelOnCanvas(ctx: CanvasRenderingContext2D, data: MapDo
 	ctx.fillRect(Math.round(cx - labelW / 2), labelY, labelW, fontSize + 2);
 	ctx.fillStyle = color;
 	ctx.fillText(text, cx, labelY + 1);
-	if ((data.distance === "near" || data.distance === "far") && mapGrid.name === "Blade Guard Titan") {
+	if ((data.distance === "near" || data.distance === "far") && mapGrid.id === BLADE_TITAN_MAP_ID) {
 		ctx.beginPath();
 		ctx.arc(cx - avatarOffY - fontSize / 1.5, cy + avatarOffY + fontSize / 1.5, fontSize / 1.5, 0, Math.PI * 2);
 		if (data.distance === "near") {
