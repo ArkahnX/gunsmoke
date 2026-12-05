@@ -9784,14 +9784,14 @@ var maps_default = {
 
 // src/canvas/legacyMaps.ts
 var LEGACY_MAPS = {
+  "Temblor Titan": { oldId: "temblorTitan", newId: "p8", dx: 0, dy: 0 },
   "Broken-Horn Beasteel": { oldId: "brokenHornBeasteel", newId: "p7", dx: 0, dy: 0 },
   "Tusk Beasteel": { oldId: "tuskBeasteel", newId: "p5", dx: -1, dy: -1 },
   "Blade Guard Titan": { oldId: "bladeGuardTitan", newId: "p6", dx: 1, dy: 0 }
 };
-var LEGACY_MAP_IDS = {
-  temblorTitan: "p8",
-  ...Object.fromEntries(Object.values(LEGACY_MAPS).map((legacy) => [legacy.oldId, legacy.newId]))
-};
+var LEGACY_MAP_IDS = Object.fromEntries(
+  Object.values(LEGACY_MAPS).map((legacy) => [legacy.oldId, legacy.newId])
+);
 function isLegacyMapName(name) {
   return Object.hasOwn(LEGACY_MAPS, name);
 }

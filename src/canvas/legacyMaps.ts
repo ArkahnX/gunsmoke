@@ -2,24 +2,18 @@ import type { MapId } from "../../gfl2-data/types";
 import type { Position } from "../types";
 import type { CurrentSave } from "../types/saves";
 
-/**
- * The hand-written built-in maps that came before gfl2-data/maps.json. Saves name their map, so a save made on one of these
- * still names it; `migrateLegacyMap` moves it onto the game-data map. `dx`/`dy` is how far a tile moved between the two:
- * Tusk lost an empty border all round, and Blade gained a column on the left.
- *
- * Temblor Titan kept its name and layout, so only its old id is listed (in LEGACY_MAP_IDS).
- */
+// Map old map names to new map IDs
 export const LEGACY_MAPS: Readonly<Record<string, { oldId: string; newId: MapId; dx: number; dy: number }>> = {
+	"Temblor Titan": { oldId: "temblorTitan", newId: "p8", dx: 0, dy: 0 },
 	"Broken-Horn Beasteel": { oldId: "brokenHornBeasteel", newId: "p7", dx: 0, dy: 0 },
 	"Tusk Beasteel": { oldId: "tuskBeasteel", newId: "p5", dx: -1, dy: -1 },
 	"Blade Guard Titan": { oldId: "bladeGuardTitan", newId: "p6", dx: 1, dy: 0 },
 };
 
-/** Old built-in map ids and the game-data map each became */
-export const LEGACY_MAP_IDS: Readonly<Record<string, MapId>> = {
-	temblorTitan: "p8",
-	...Object.fromEntries(Object.values(LEGACY_MAPS).map((legacy) => [legacy.oldId, legacy.newId])),
-};
+
+export const LEGACY_MAP_IDS: Readonly<Record<string, MapId>> = Object.fromEntries(
+	Object.values(LEGACY_MAPS).map((legacy) => [legacy.oldId, legacy.newId])
+);
 
 export function isLegacyMapName(name: string): boolean {
 	return Object.hasOwn(LEGACY_MAPS, name);
