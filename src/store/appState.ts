@@ -95,7 +95,7 @@ export const defaultState: SaveV9 = {
 	selectedDolls: [],
 	score: 0,
 	description: "",
-	map: "Horn Beasteel - Cryokeros",
+	map: "Horn Beasteel - Cryokeros (S28-30)",
 	buffs: [],
 	tabData: Array.from({ length: 8 }, () => makeDefaultTabData()),
 };
