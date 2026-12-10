@@ -971,7 +971,6 @@
 			"phase": 1,
 			"rarity": 3,
 			"gunType": 4,
-			"unreleased": true,
 			"icons": {
 				"avatar": "images/dolls/asteria/Avatar_Bust_AsteriaSSR.webp",
 				"chibi": "images/dolls/asteria/Avatar_Head_AsteriaSSR_Spine.webp",
@@ -1034,13 +1033,13 @@
 							"id": "s1n6",
 							"level": 2,
 							"description": "Selects a direction. Applies <c1>{boy}</c> for <c2>2 rounds</c> and <c1>{bn8}</c> for <c2>3 turns</c> to all enemy units within a <c2>3x8 tile area in front</c>. In addition, deals Cover-ignoring AoE Physical damage equal to <c2>300%</c> of attack. When attacking, ignores <c2>200%</c> of the targets' defense and negates all targets' percentage-based defense bonuses.",
-							"upgradeDescription": "Damage multiplier is increased to <c2>300%</c>. When attacking, the amount of the target's defense ignored is increased to <c2>200%</c> and the attack negates all percentage-based defense bonuses. The effect of <c1>{boy}</c> is enhanced: when taking Physical damage, takes additional fixed damage equal to <c2>10%</c> of the final damage."
+							"upgradeDescription": "Damage multiplier is increased to <c2>300%</c>. When attacking, the amount of the target's defense ignored is increased to <c2>200%</c> and the attack negates all percentage-based defense bonuses. The effect of <c1>{boy}</c> is enhanced: When taking Physical damage, takes additional fixed damage equal to <c2>10%</c> of the final damage."
 						},
 						"6": {
 							"id": "s1nb",
 							"level": 3,
-							"description": "Selects a direction. Applies <c1>{boy}</c> for <c2>2 rounds</c> and <c1>{bp7}</c> for <c2>3 turns</c> to all enemy units within a <c2>3x8 tile area in front</c>. In addition, deals Cover-ignoring AoE Physical damage equal to <c2>300%</c> of attack. When attacking, ignores <c2>200%</c> of the targets' defense and negates all targets' percentage-based defense bonuses.\nWhen Asteria gains <c1>{bp4}</c> again, her attack for the current turn is increased by <c2>80%</c>. For <c2>each stack</c> of <c1>{bp6}</c> on a target, the damage multiplier of Asteria's Ultimate skill<c1>Avenger's Judgement</c> and the <c1>{bp5}</c> performed by her <c1>{bp4}</c> is increased by <c2>50%</c>.",
-							"upgradeDescription": "Applies <c1>{bp7}</c> to the target for <c2>3 turns</c>. \nWhen Asteria gains <c1>{bp4}</c> again, her attack for the current turn is increased by <c2>80%</c>. \nFor <c2>each stack</c> of <c1>{bp6}</c> on a target, the damage multiplier of Asteria's Ultimate skill<c1>Avenger's Judgement</c> and the <c1>{bp5}</c> performed by her <c1>{bp4}</c> is increased by <c2>50%</c>."
+							"description": "Selects a direction. Applies <c1>{boy}</c> for <c2>2 rounds</c> and <c1>{bp7}</c> for <c2>3 turns</c> to all enemy units within a <c2>3x8 tile area in front</c>. In addition, deals Cover-ignoring AoE Physical damage equal to <c2>300%</c> of attack. When attacking, ignores <c2>200%</c> of the targets' defense and negates all targets' percentage-based defense bonuses.\nWhen Asteria gains <c1>{bp4}</c> again, her attack for the current turn is increased by <c2>80%</c>. For <c2>each stack</c> of <c1>{bp6}</c> on a target, the damage multiplier of Asteria's Ultimate skill <c1>Avenger's Judgement</c> and the <c1>{bp5}</c> performed by her <c1>{bp4}</c> is increased by <c2>50%</c>.",
+							"upgradeDescription": "Applies <c1>{bp7}</c> to the target for <c2>3 turns</c>. \nWhen Asteria gains <c1>{bp4}</c> again, her attack for the current turn is increased by <c2>80%</c>. \nFor <c2>each stack</c> of <c1>{bp6}</c> on a target, the damage multiplier of Asteria's Ultimate skill <c1>Avenger's Judgement</c> and the <c1>{bp5}</c> performed by her <c1>{bp4}</c> is increased by <c2>50%</c>."
 						}
 					},
 					"replacedBy": {
@@ -1063,13 +1062,13 @@
 									"id": "s1nd",
 									"level": 2,
 									"description": "Selects a direction. Applies <c1>{boy}</c> for <c2>2 rounds</c> and <c1>{bn8}</c> for <c2>3 turns</c> to all enemy units within a <c2>3x8 tile area in front</c>. In addition, deals Cover-ignoring AoE melee Physical damage equal to <c2>300%</c> of attack. When attacking, ignores <c2>200%</c> of the targets' defense and negates all targets' percentage-based defense bonuses. Damage dealt to Paradeus units is increased by <c2>80%</c>.",
-									"upgradeDescription": "Damage multiplier is increased to <c2>300%</c>. When attacking, the amount of the target's defense ignored is increased to <c2>200%</c> and the attack negates all percentage-based defense bonuses. The effect of <c1>{boy}</c> is enhanced: when taking Physical damage, takes additional fixed damage equal to <c2>10%</c> of the final damage."
+									"upgradeDescription": "Damage multiplier is increased to <c2>300%</c>. When attacking, the amount of the target's defense ignored is increased to <c2>200%</c> and the attack negates all percentage-based defense bonuses. The effect of <c1>{boy}</c> is enhanced: When taking Physical damage, takes additional fixed damage equal to <c2>10%</c> of the final damage."
 								},
 								"6": {
 									"id": "s1ne",
 									"level": 3,
 									"description": "Selects a direction. Applies <c1>{boy}</c> for <c2>2 rounds</c> and <c1>{bp7}</c> for <c2>3 turns</c> to all enemy units within a <c2>3x8 tile area in front</c>. In addition, deals Cover-ignoring AoE melee Physical damage equal to <c2>300%</c> of attack. When attacking, ignores <c2>200%</c> of the targets' defense and negates all targets' percentage-based defense bonuses. Damage dealt to Paradeus units is increased by <c2>80%</c>. \nWhen Asteria gains <c1>{bp4}</c> again, her attack for the current turn is increased by <c2>80%</c>. For <c2>each stack</c> of <c1>{bp6}</c> on a target, the damage multiplier of Asteria's Ultimate skill <c1>Avenger's Judgement</c> and the <c1>{bp5}</c> performed by her <c1>{bp4}</c> is increased by <c2>50%</c>.",
-									"upgradeDescription": "Applies <c1>{bp7}</c> to the target for <c2>3 turns</c>. \nWhen Asteria gains <c1>{bp4}</c> again, her attack for the current turn is increased by <c2>80%</c>. \nFor <c2>each stack</c> of <c1>{bp6}</c> on a target, the damage multiplier of Asteria's Ultimate skill<c1>Avenger's Judgement</c> and the <c1>{bp5}</c> performed by her <c1>{bp4}</c> is increased by <c2>50%</c>."
+									"upgradeDescription": "Applies <c1>{bp7}</c> to the target for <c2>3 turns</c>. \nWhen Asteria gains <c1>{bp4}</c> again, her attack for the current turn is increased by <c2>80%</c>. \nFor <c2>each stack</c> of <c1>{bp6}</c> on a target, the damage multiplier of Asteria's Ultimate skill <c1>Avenger's Judgement</c> and the <c1>{bp5}</c> performed by her <c1>{bp4}</c> is increased by <c2>50%</c>."
 								}
 							}
 						}
@@ -1097,14 +1096,14 @@
 					],
 					"mode": 4,
 					"manual": true,
-					"description": "Selects a tile <c2>within 5 tiles</c>, lands on it and gains <c1>{bou}</c> for <c2>1 turn</c>. If there is a piece of Cover near the destination, the effect of <c1>{bou}</c> is increased to <c2>40%</c> and Asteria applies <c1>{boq}</c> for <c2>1 round</c> to all units with <c1>{bos}</c>.",
+					"description": "Selects a tile <c2>within 5 tiles</c>, lands on it, and gains <c1>{bou}</c> for <c2>1 turn</c>. If there is any Cover near the destination tile, the effect of <c1>{bou}</c> is increased to <c2>40%</c>, and Asteria applies <c1>{boq}</c> to all units with <c1>{bos}</c> for <c2>1 round</c>.",
 					"icon": "images/dolls/asteria/Skill_AsteriaSSR_Active_1.webp",
 					"levels": {
 						"4": {
 							"id": "s1n9",
 							"level": 2,
-							"description": "Selects a tile <c2>within 5 tiles</c>, lands on it, and gains <c1>{bou}</c> for <c2>1 turn</c>. If there is Cover near the landing point, the effect of <c1>{bou}</c> is increased to <c2>40%</c>, it applies <c1>{bp2}</c> to units with <c1>{bos}</c> for <c2>1 round</c>, and it applies <c1>{bp3}</c> to all allied units for <c2>2 turns</c>.",
-							"upgradeDescription": "<c1>{bp2}</c> gains a new effect: When attacking, ignores up to <c2>100%</c> of percentage reduction in the holder's attack.\nWhen <c1>{bp2}</c> is applied, applies <c1>{bp3}</c> for <c2>2 turns</c> to all allied units."
+							"description": "Selects a tile <c2>within 5 tiles</c>, lands on it, and gains <c1>{bou}</c> for <c2>1 turn</c>. If there is any Cover near the destination tile, the effect of <c1>{bou}</c> is increased to <c2>40%</c>, and Asteria applies <c1>{bp2}</c> to all units with <c1>{bos}</c> for <c2>1 round</c>; also applies <c1>{bp3}</c> to all allied units for <c2>2 turns</c>.",
+							"upgradeDescription": "<c1>{bp2}</c> gains a new effect: The holder ignores up to <c2>100%</c> of percentage reduction in their attack when attacking.\nWhen <c1>{bp2}</c> is applied, applies <c1>{bp3}</c> to all allied units for <c2>2 turns</c>."
 						}
 					}
 				},
@@ -1133,7 +1132,7 @@
 					],
 					"mode": 2,
 					"manual": true,
-					"description": "Selects a tile within a <c2>cross-shaped area of 8 tiles</c>. Deals AoE Physical damage to all enemy targets <c2>within 3 tiles</c> of it equal to <c2>80%</c> of attack and applies <c1>{b2r}</c> for <c2>2 turns</c>. If this attack hits <c2>2</c> or more targets or if a boss unit is hit, gains <c2>6 tiles</c> of <c1>{b2x}</c> and applies <c1>{boq}</c> to units with <c1>{bos}</c> for <c2>1 round</c>.",
+					"description": "Selects a tile within a <c2>cross-shaped area of 8 tiles</c>. Deals AoE Physical damage equal to <c2>80%</c> of attack to all enemy targets <c2>within 3 tiles</c> of it and applies <c1>{b2r}</c> to them for <c2>2 turns</c>. If this attack hits <c2>2</c> or more targets or if a boss unit is hit, Asteria gains <c2>6 tiles</c> of <c1>{b2x}</c> and applies <c1>{boq}</c> to units with <c1>{bos}</c> for <c2>1 round</c>.",
 					"icon": "images/dolls/asteria/Skill_AsteriaSSR_Active_2.webp",
 					"levels": {
 						"2": {
@@ -1146,7 +1145,7 @@
 								"Buff",
 								"Control"
 							],
-							"description": "Selects a tile within a <c2>cross-shaped area of 8 tiles</c>. Deals AoE Physical damage to all enemy targets <c2>within 3 tiles</c> of it equal to <c2>80%</c> of attack, applies <c1>{b2r}</c> for <c2>2 turns</c> and <c1>{b1m}</c> for <c2>1 turn</c>. If this attack hits <c2>2</c> or more targets or if a boss unit is hit, gains <c2>6 tiles</c> of <c1>{b2x}</c> and applies <c1>{boz}</c> to units with <c1>{bos}</c> for <c2>1 round</c>.",
+							"description": "Selects a tile within a <c2>cross-shaped area of 8 tiles</c>. Deals AoE Physical damage equal to <c2>80%</c> of attack to all enemy targets <c2>within 3 tiles</c> of it, applies <c1>{b2r}</c> for <c2>2 turns</c> and <c1>{b1m}</c> for <c2>1 turn</c> to them. If this attack hits <c2>2</c> or more targets or if a boss unit is hit, Asteria gains <c2>6 tiles</c> of <c1>{b2x}</c> and applies <c1>{boz}</c> to units with <c1>{bos}</c> for <c2>1 round</c>.",
 							"upgradeDescription": "Applies <c1>{b1m}</c> to the targets for <c2>1 turn</c>. The effect of <c1>{boz}</c> is enhanced: Units with <c1>{bos}</c> additionally gain <c2>30%</c> of Asteria's initial critical damage."
 						}
 					}
@@ -1170,19 +1169,19 @@
 						1
 					],
 					"mode": 1,
-					"description": "At the start of the battle, selects an allied Physical Doll and applies <c1>{bos}</c> to her. When allied units deal non ammo-type Physical damage, applies the ammo type of the weapon they are using. \nAt the start of the battle, performs <c1>{bov}</c>. At the end of the round after using the Ultimate skill <c1>Avenger's Judgement</c>, units with <c1>{bos}</c> gain <c1>{bov}</c>, and the stat increase is reduced by <c2>50%</c> for <c2>1 round</c>.",
+					"description": "At the start of the battle, selects an allied Physical Doll and applies <c1>{bos}</c> to her. When allied units deal Physical damage which doesn't contain Ammo attribute, applies the ammo type of the weapon they are using. \nAt the start of the battle, performs <c1>{bov}</c>. At the end of the round in which the Ultimate skill <c1>Avenger's Judgement</c> is used, units with <c1>{bos}</c> gain <c1>{bov}</c>, and their stat increase is reduced by <c2>50%</c> for <c2>1 round</c>.",
 					"icon": "images/dolls/asteria/Skill_AsteriaSSR_Passive_1.webp",
 					"levels": {
 						"3": {
 							"id": "s1n8",
 							"level": 2,
-							"description": "At the start of the battle, selects an allied Physical Doll and applies <c1>{bos}</c> to her. When allied units deal non ammo-type Physical damage, applies the ammo type of the weapon they are using. \nAt the start of the battle, performs <c1>{bp0}</c>. At the end of the round after using the Ultimate skill <c1>Avenger's Judgement</c>, units with <c1>{bos}</c> gain <c1>{bp0}</c>, and the stat increase is reduced by <c2>50%</c> for <c2>1 round</c>.",
-							"upgradeDescription": "When a unit has <c1>{bp0}</c>, attacks ignore <c2>150%</c> of the target's defense percentage bonuses. The damage multiplier of <c1>{bp1}</c> performed by <c1>{bp0}</c> is increased to <c2>100%</c> and it ignores <c2>50%</c> of the targets' defense. There is no limit to the number of times <c1>{bp1}</c> can be triggered by Physical damage, but each unit can only trigger it <c2>1 time</c> per turn. The number of times <c1>{box}</c> can be performed is increased by <c2>1</c>."
+							"description": "At the start of the battle, selects an allied Physical Doll and applies <c1>{bos}</c> to her. When allied units deal Physical damage which doesn't contain Ammo attribute, applies the ammo type of the weapon they are using. \nAt the start of the battle, performs <c1>{bp0}</c>. At the end of the round in which the Ultimate skill <c1>Avenger's Judgement</c> is used, units with <c1>{bos}</c> gain <c1>{bp0}</c>, and their stat increase is reduced by <c2>50%</c> for <c2>1 round</c>.",
+							"upgradeDescription": "When a unit has <c1>{bp0}</c>, their attacks ignore <c2>150%</c> of the target's percentage-based defense bonuses. The damage multiplier of <c1>{bp1}</c> performed by <c1>{bp0}</c> is increased to <c2>100%</c>, and that attack ignores <c2>50%</c> of the target's defense. There is no limit to the number of times <c1>{bp1}</c> can be triggered by Physical damage, but each unit can only trigger it <c2>1 time</c> per turn. The number of times <c1>{box}</c> can be performed is increased by <c2>1</c>."
 						},
 						"5": {
 							"id": "s1na",
 							"level": 3,
-							"description": "At the start of the battle, selects an allied Physical Doll and applies <c1>{bos}</c> to her. When allied units deal non ammo-type Physical damage, applies the ammo type of the weapon they are using. \nAt the start of the battle, performs <c1>{bp4}</c>. After using an active skill (excluding <c1>Binding Ties</c>) or making a basic attack, units with <c1>{bos}</c> gain <c1>{bp4}</c>, and the stat increase is reduced by <c2>50%</c>. In addition, the attack count for <c1>{bp5}</c> is reset until the end of the round. Asteria gains an instance of <c1>{bp4}</c> that can only perform <c1>{box}</c>.",
+							"description": "At the start of the battle, selects an allied Physical Doll and applies <c1>{bos}</c> to her. When allied units deal Physical damage which doesn't contain Ammo attribute, applies the ammo type of the weapon they are using. \nAt the start of the battle, performs <c1>{bp4}</c>. After using an active skill (excluding <c1>Binding Ties</c>) or making a basic attack, units with <c1>{bos}</c> gain <c1>{bp4}</c>, and their stat increase is reduced by <c2>50%</c>. In addition, the attack count for <c1>{bp5}</c> is reset until the end of the round. Asteria gains an instance of <c1>{bp4}</c> that can only perform <c1>{box}</c>.",
 							"upgradeDescription": "When <c1>{bp4}</c> performs <c1>{bp5}</c>, it applies <c1>{bp6}</c> to the target for <c2>3 turns</c>. After using an active skill (excluding <c1>Binding Ties</c>) or making a basic attack, units with <c1>{bos}</c> gain <c1>{bp4}</c>, and the attack count for <c1>{bp5}</c> is reset until the end of the round. Asteria gains an instance of <c1>{bp4}</c> that can only perform <c1>{box}</c>."
 						}
 					}
@@ -1219,7 +1218,6 @@
 					"rarity": 2,
 					"number": 1,
 					"type": 1,
-					"unreleased": true,
 					"description": "Physical damage dealt by allied units when making out-of-turn attacks is increased by <c2>10%</c>.",
 					"icon": "images/dolls/asteria/Skill_Chrtalent_Asteria01.webp"
 				},
@@ -1229,8 +1227,7 @@
 					"rarity": 2,
 					"number": 2,
 					"type": 1,
-					"unreleased": true,
-					"description": "When <c1>{boq}</c> is applied, refreshes the duration of all <c1>{bor}</c> stacks on the battlefield.",
+					"description": "When <c1>{boq}</c> is applied, refreshes the duration of all <c1>{bor}</c> effects on the battlefield.",
 					"icon": "images/dolls/asteria/Skill_Chrtalent_Asteria02.webp"
 				},
 				{
@@ -1239,27 +1236,24 @@
 					"rarity": 2,
 					"number": 3,
 					"type": 1,
-					"unreleased": true,
-					"description": "When allied units attack targets with <c1>{bor}</c>, they gain <c1>{b81}</c> for <c2>3 turns</c>.",
+					"description": "Before allied units attack targets with <c1>{bor}</c>, they gain <c1>{b81}</c> for <c2>3 turns</c>.",
 					"icon": "images/dolls/asteria/Skill_Chrtalent_Asteria03.webp"
 				},
 				{
 					"id": "fc0",
-					"name": "Promise To Return",
+					"name": "Promise to Return",
 					"rarity": 2,
 					"number": 4,
 					"type": 1,
-					"unreleased": true,
 					"description": "When a unit with <c1>{bor}</c> dies, applies <c1>{bor}</c> to the nearest enemy unit for <c2>2 rounds</c>.",
 					"icon": "images/dolls/asteria/Skill_Chrtalent_Asteria04.webp"
 				},
 				{
 					"id": "fc1",
-					"name": "Guided Conclusion",
+					"name": "Pragmatic Approach",
 					"rarity": 2,
 					"number": 5,
 					"type": 1,
-					"unreleased": true,
 					"description": "For each different enemy target attacked by <c1>Crime and Punishment</c>, damage dealt is increased by <c2>5%</c>, to a maximum increase of <c2>30%</c>.",
 					"icon": "images/dolls/asteria/Skill_Chrtalent_Asteria05.webp"
 				},
@@ -1269,8 +1263,7 @@
 					"rarity": 2,
 					"number": 6,
 					"type": 1,
-					"unreleased": true,
-					"description": "The Ultimate skill <c1>Avenger's Judgement</c> now deals Melee damage and damage dealt to Paradeus units is increased by <c2>80%</c>.",
+					"description": "The Ultimate skill <c1>Avenger's Judgement</c> now deals melee damage and damage dealt to Paradeus units is increased by <c2>80%</c>.",
 					"icon": "images/dolls/asteria/Skill_Chrtalent_Asteria06.webp",
 					"replaces": "s1n1"
 				},
@@ -1279,7 +1272,6 @@
 					"name": "Stargazer",
 					"rarity": 3,
 					"type": 2,
-					"unreleased": true,
 					"description": "When using an Ultimate skill, damage dealt this turn is increased by <c2>10%</c>.",
 					"icon": "images/dolls/asteria/Skill_Chrtalent_AsteriaSSR.webp",
 					"dollId": "d36"
@@ -1289,7 +1281,6 @@
 					"name": "Silent Bonds",
 					"rarity": 2,
 					"type": 4,
-					"unreleased": true,
 					"description": "An Affinity Key which grants the corresponding skill when equipped. Provides additional bonuses when equipped by Asteria.",
 					"icon": "images/dolls/asteria/Skill_Chrtalent_AsteriaSSR_love.webp",
 					"dollId": "d36"
@@ -9123,8 +9114,7 @@
 					"rarity": 3,
 					"number": 2,
 					"type": 3,
-					"unreleased": true,
-					"description": "When the Simulacrum's turn ends, it <c1>{blr}</c> all enemies on the battlefield <c2>1 tile</c> towards itself and deals <c2>2 points</c> of Stability damage to them. \nAfter Lainie or her Simulacrum performs an active attack, if the target has <c2>3 stacks</c> of <c1>{b98}</c>, applies <c1>{bon}</c> to it. If the enemy target has <c2>6 stacks</c> of <c1>{b98}</c>, the final damage accumulated by <c1>{bon}</c> is increased to <c2>25%</c>, and the next time Lainie or her Simulacrum perform an active attack this turn, damage and critical damage dealt are increased by <c2>30%</c>. \nBefore Lainie or her Simulacrum perform an active attack, if the target has <c1>{bon}</c>, triggers that effect and permanently increases the damage multiplier for this unit's active attacks by <c2>15%</c>, to a maximum increase of <c2>90%</c>.",
+					"description": "At the end of the Simulacrum's action, <c1>{blr}</c> all enemy units on the battlefield <c2>1 tile</c> towards itself and deals <c2>2 points</c> of stability damage to them.\nAfter Lainie or her Simulacrum performs an active attack, if the enemy target has <c2>3 stacks</c> of <c1>{b98}</c>, applies <c1>{bon}</c> to it. If the enemy target has <c2>6 stacks</c> of <c1>{b98}</c>, the final damage accumulated by <c1>{bon}</c> is increased to <c2>25%</c>, and the next time Lainie or her Simulacrum performs an active attack this turn, damage and critical damage dealt are increased by <c2>30%</c>. \nBefore Lainie or her Simulacrum performs an active attack, if the enemy target has <c1>{bon}</c>, triggers that effect and permanently increases the damage multiplier of Lainie's or her Simulacrum's active attacks by <c2>15%</c>, to a maximum increase of <c2>90%</c>.",
 					"icon": "images/dolls/lainie/Skill_Chrtalent_LeneSSR_expand.webp"
 				},
 				{
@@ -17690,8 +17680,7 @@
 					"rarity": 3,
 					"number": 1,
 					"type": 3,
-					"unreleased": true,
-					"description": "When gaining <c1>{bq}</c> while using the active skill <c1>Falling Blossom</c>, Sakura may move <c2>6 tiles</c>. \n<c1>{bc8}</c>'s damage multiplier is increased by <c2>15%</c>. Every <c2>3 times</c> <c1>{bc8}</c>'s effects are triggered (does not include the Ultimate Skill <c1>Grand Isekai Adventure</c>), Sakura gains <c2>1 point</c> of Confectance Index, to a maximum gain of <c2>4 points</c> per turn. \n<c2>Each time</c> <c1>{baj}</c>'s effect triggers, Sakura's damage dealt is permanently increased by <c2>15%</c> and critical damage is permanently increased by <c2>15%</c>, to a maximum increase of <c2>75%</c>.",
+					"description": "When gaining <c1>{bq}</c> through using the active skill <c1>Falling Blossom</c>, Sakura may move <c2>6 tiles</c>.\n<c1>{bc8}</c>'s damage multiplier is increased by <c2>15%</c>. Every <c2>3 times</c> <c1>{bc8}</c>'s effects are triggered (excluding those triggered by the Ultimate skill <c1>Grand Isekai Adventure</c>), Sakura gains <c2>1 point</c> of Confectance Index, to a maximum gain of <c2>4 points</c> per turn. \n<c2>Each time</c> <c1>{baj}</c>'s effect is triggered, Sakura's damage dealt is permanently increased by <c2>15%</c>, and critical damage is permanently increased by <c2>15%</c>, to a maximum increase of <c2>75%</c>.",
 					"icon": "images/dolls/sakura/Skill_Chrtalent_SakuraSSR_expand.webp"
 				},
 				{

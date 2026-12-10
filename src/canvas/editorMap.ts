@@ -14,6 +14,19 @@ import { isLegacyMapName, migrateLegacyMap } from "./legacyMaps";
 /** The map a new timeline starts on, and the fallback for an unknown one */
 const DEFAULT_MAP_ID: MapId = "p8";
 
+/** The first season in a map's name ("… (S7-9)" → 7); training rooms have none and sort last */
+function firstSeason(name: string): number {
+	const match = /\(S(\d+)/.exec(name);
+	return match ? Number(match[1]) : Infinity;
+}
+
+function bySeason(a: MapGrid, b: MapGrid): number {
+	const sa = firstSeason(a.name);
+	const sb = firstSeason(b.name);
+	return sa === sb ? 0 : sa - sb;
+}
+
+/** Built-in maps by first season, then training rooms */
 const maps: MapGrid[] = Object.values((mapData as CombinedMaps).data).map((map) => ({
 	id: map.id,
 	name: map.name,
@@ -24,7 +37,7 @@ const maps: MapGrid[] = Object.values((mapData as CombinedMaps).data).map((map) 
 	priority: [...map.priority],
 	// the data stores TileType flags as plain numbers
 	tiles: [...map.tiles] as unknown[] as TileType[],
-}));
+})).sort(bySeason);
 
 function emptyMap(width: number, height: number) {
 	return Array(width * height).fill(TileType.Empty) as TileType[];

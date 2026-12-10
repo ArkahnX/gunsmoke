@@ -502,7 +502,7 @@
 		"boq": {
 			"id": "boq",
 			"name": "Sync",
-			"description": "The holder of <c1>{bos}</c> now gains <c2>20%</c> of Asteria's initial attack, to a maximum increase of <c2>600 points</c>. Considered a buff, cannot be cleansed.",
+			"description": "The holder of <c1>{bos}</c> now gains <c2>20%</c> of Asteria's initial attack, to a maximum increase of <c2>600</c>. Considered a buff, cannot be cleansed.",
 			"duration": 1,
 			"kind": 1,
 			"icon": "images/buffs/Buff_AtkUp.webp"
@@ -540,7 +540,7 @@
 		"bov": {
 			"id": "bov",
 			"name": "Crime and Punishment",
-			"description": "The holder's critical damage and critical rate are increased by <c2>30%</c> and their attack is increased by <c2>50%</c>. After the holder deals Physical damage, performs <c1>{bow}</c> on the target. At the end of the turn, performs <c1>{bow}</c> on the nearest enemy unit. When an allied unit is attacked, performs <c1>{bow}</c> on the attacker. Each of these conditions can only be triggered <c2>1 time</c> per turn. Before the holder takes damage, <c1>Crime and Punishment</c> performs <c1>{box}</c>. This effect can trigger up to <c2>1 time</c> per turn. Cannot be cleansed.",
+			"description": "The holder's critical damage and critical rate are increased by <c2>30%</c> and their attack is increased by <c2>50%</c>. The holder performs <c1>{bow}</c> on the target after dealing Physical damage, on the nearest enemy target at the end of the turn, or on the attacker after an allied unit is attacked. Each trigger method can only be triggered <c2>1 time</c> per turn. Before the holder takes damage, <c1>Crime and Punishment</c> performs <c1>{box}</c>. This effect can trigger up to <c2>1 time</c> per turn. Cannot be cleansed.",
 			"duration": -1,
 			"kind": 1,
 			"icon": "images/buffs/Buff_Asteria3.webp"
@@ -548,7 +548,7 @@
 		"bow": {
 			"id": "bow",
 			"name": "Blade of Crime",
-			"description": "Performs a <c1>{bbt}</c> on the target that deals Cover-ignoring melee Physical damage to the target equal to <c2>80%</c> of the holder's attack and <c2>2 points</c> of stability damage. After this skill, Asteria gains <c2>1 point</c> of Confectance Index."
+			"description": "Performs a <c1>{bbt}</c> on the target that deals Cover-ignoring melee Physical damage equal to <c2>80%</c> of the holder's attack and <c2>2 points</c> of stability damage to the target. After this skill, Asteria gains <c2>1 point</c> of Confectance Index."
 		},
 		"bbt": {
 			"id": "bbt",
@@ -571,7 +571,7 @@
 		"boz": {
 			"id": "boz",
 			"name": "Sync",
-			"description": "The holder of <c1>{bos}</c> now gains <c2>20%</c> of Asteria's initial attack, to a maximum increase of <c2>600 points</c>. In addition, the holder gains <c2>30%</c> of Asteria's initial critical damage. Considered a buff, cannot be cleansed.",
+			"description": "The holder of <c1>{bos}</c> now gains <c2>20%</c> of Asteria's initial attack, to a maximum increase of <c2>600</c>. In addition, the holder gains <c2>30%</c> of Asteria's initial critical damage. Considered a buff, cannot be cleansed.",
 			"duration": 1,
 			"kind": 1,
 			"icon": "images/buffs/Buff_AtkUp.webp"
@@ -589,12 +589,12 @@
 		"bp1": {
 			"id": "bp1",
 			"name": "Blade of Crime",
-			"description": "Performs a <c1>{bbt}</c> on the target that deals Cover-ignoring melee Physical damage to the target equal to <c2>100%</c> of the holder's attack and <c2>2 points</c> of stability damage. This attack ignores <c2>50%</c> of the target's defense. After this skill, Asteria gains <c2>1 point</c> of Confectance Index."
+			"description": "Performs a <c1>{bbt}</c> on the target that deals Cover-ignoring melee Physical damage equal to <c2>100%</c> of the holder's attack and <c2>2 points</c> of stability damage to the target. This attack ignores <c2>50%</c> of the target's defense. After this skill, Asteria gains <c2>1 point</c> of Confectance Index."
 		},
 		"bp0": {
 			"id": "bp0",
 			"name": "Crime and Punishment",
-			"description": "The holder's critical damage and critical rate are increased by <c2>30%</c>, their attack is increased by <c2>50%</c> and attacks ignore <c2>150%</c> of the target's defense boost effect. After the holder deals Physical damage, performs <c1>{bp1}</c> on the target. At the end of the turn, performs <c1>{bp1}</c> on the nearest enemy unit. When an allied unit is attacked, performs <c1>{bp1}</c> on the attacker, each way can only be triggered <c2>1 time</c> per unit per turn. While the holder can trigger <c1>{bp1}</c> any number of times per turn by dealing Physical damage, the other two conditions can only be triggered <c2>1 time</c> per turn. Before the holder takes damage, <c1>Crime and Punishment</c> performs <c1>{box}</c>. This effect can trigger up to <c2>2 times</c> per turn. Cannot be cleansed.",
+			"description": "The holder's critical damage and critical rate are increased by <c2>30%</c>, their attack is increased by <c2>50%</c>, and their attacks ignore <c2>150%</c> of the target's percentage-based defense bonuses. The holder performs <c1>{bp1}</c> on the target after dealing Physical damage, on the nearest enemy target at the end of the turn, or on the attacker after an allied unit is attacked. Each trigger method can only be triggered <c2>1 time</c> per turn. There is no limit to the number of times <c1>{bp1}</c> can be triggered by Physical damage, but each unit can only trigger it <c2>1 time</c> per turn. Before the holder takes damage, <c1>Crime and Punishment</c> performs <c1>{box}</c>. This effect can trigger up to <c2>2 times</c> per turn. Cannot be cleansed.",
 			"duration": -1,
 			"kind": 1,
 			"icon": "images/buffs/Buff_Asteria3.webp"
@@ -602,7 +602,7 @@
 		"bp2": {
 			"id": "bp2",
 			"name": "Sync",
-			"description": "The holder of <c1>{bos}</c> now gains <c2>20%</c> of Asteria's initial attack, to a maximum increase of <c2>600 points</c>. In addition, the holder gains <c2>30%</c> of Asteria's initial critical damage. When attacking, ignores up to <c2>100%</c> of percentage reduction in the holder's attack. Considered a buff, cannot be cleansed.",
+			"description": "The holder of <c1>{bos}</c> now gains <c2>20%</c> of Asteria's initial attack, to a maximum increase of <c2>600</c>. In addition, the holder gains <c2>30%</c> of Asteria's initial critical damage. The holder ignores up to <c2>100%</c> of the percentage reduction in their attack when attacking. Considered a buff, cannot be cleansed.",
 			"duration": 1,
 			"kind": 1,
 			"icon": "images/buffs/Buff_AtkUp.webp"
@@ -621,12 +621,12 @@
 		"bp5": {
 			"id": "bp5",
 			"name": "Blade of Crime",
-			"description": "Performs a <c1>{bbt}</c> on the target that applies <c1>{bp6}</c> for <c2>3 turns</c> and deals Cover-ignoring melee Physical damage to the target equal to <c2>100%</c> of the holder's attack and <c2>2 points</c> of stability damage. This attack ignores <c2>50%</c> of the target's defense. After this skill, Asteria gains <c2>1 point</c> of Confectance Index."
+			"description": "Performs a <c1>{bbt}</c> on the target that deals Cover-ignoring melee Physical damage equal to <c2>100%</c> of the holder's attack and <c2>2 points</c> of stability damage to the target and applies <c1>{bp6}</c> for <c2>3 turns</c>. This attack ignores <c2>50%</c> of the target's defense. After this skill, Asteria gains <c2>1 point</c> of Confectance Index."
 		},
 		"bp6": {
 			"id": "bp6",
-			"name": "Expiation",
-			"description": "Physical damage taken is increased by <c2>30%</c>. For <c2>each stack</c> of this effect, critical damage from Asteria's attacks is increased by <c2>10%</c> and defense is reduced by <c2>10%</c>, stacking up to <c2>6 times</c>. Considered a debuff, cannot be cleansed.",
+			"name": "Exoneration",
+			"description": "Physical damage taken is increased by <c2>30%</c>. For <c2>each stack</c> of this effect, critical damage taken from Asteria's attacks is increased by <c2>10%</c> and defense is reduced by <c2>10%</c>, stacking up to <c2>6 times</c>. Considered a debuff, cannot be cleansed.",
 			"duration": 3,
 			"kind": 3,
 			"maxStacks": 6,
@@ -635,7 +635,7 @@
 		"bp4": {
 			"id": "bp4",
 			"name": "Crime and Punishment",
-			"description": "The holder's critical damage and critical rate are increased by <c2>30%</c>, their attack is increased by <c2>50%</c> and attacks ignore <c2>150%</c> of the target's defense boost effect. After the holder deals Physical damage, performs <c1>{bp5}</c> on the target. At the end of the turn, performs <c1>{bp5}</c> on the nearest enemy unit. When an allied unit is attacked, performs <c1>{bp5}</c> on the attacker, each way can only be triggered <c2>1 time</c> per unit per turn. While the holder can trigger <c1>{bp5}</c> any number of times per turn by dealing Physical damage, the other two conditions can only be triggered <c2>1 time</c> per turn. Before the holder takes damage, <c1>Crime and Punishment</c> performs <c1>{box}</c>. This effect can trigger up to <c2>2 times</c> per turn. Cannot be cleansed.",
+			"description": "The holder's critical damage and critical rate are increased by <c2>30%</c>, their attack is increased by <c2>50%</c>, and their attacks ignore <c2>150%</c> of the target's percentage-based defense bonuses. The holder performs <c1>{bp5}</c> on the target after dealing Physical damage, on the nearest enemy target at the end of the turn, or on the attacker after an allied unit is attacked. Each trigger method can only be triggered <c2>1 time</c> per turn. There is no limit to the number of times <c1>{bp5}</c> can be triggered by Physical damage, but each unit can only trigger it <c2>1 time</c> per turn. Before the holder takes damage, <c1>Crime and Punishment</c> performs <c1>{box}</c>. This effect can trigger up to <c2>2 times</c> per turn. Cannot be cleansed.",
 			"duration": -1,
 			"kind": 1,
 			"icon": "images/buffs/Buff_Asteria3.webp"
@@ -7883,7 +7883,7 @@
 		"bon": {
 			"id": "bon",
 			"name": "Mirror Cache",
-			"description": "Accumulates <c2>10%</c> of the final damage dealt by Lainie or her Simulacrum. When certain conditions are met, <c2>25%</c> of the damage will be accumulated. When this unit takes an active attack from Lainie or her Simulacrum, this unit takes additional fixed damage based on the accumulated damage. Cannot be cleansed.",
+			"description": "Accumulates <c2>10%</c> of the final damage dealt by Lainie or her Simulacrum. When certain conditions are met, <c2>25%</c> of the final damage will be accumulated. When the enemy target takes an active attack from Lainie or her Simulacrum, it takes additional fixed damage based on the accumulated damage. Cannot be cleansed.",
 			"duration": -1,
 			"kind": 1,
 			"icon": "images/buffs/Buff_TololoSSR3.webp"
